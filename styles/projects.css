@@ -1,0 +1,684 @@
+/* =========================================================
+   Projects — Clean Minimal Squircle Cards
+   (Desktop Grid / Mobile Swipeable Cover Flow)
+   ========================================================= */
+
+.projects-wrapper.rm-wrapper {
+  --rm-card-w: min(76vw, 304px);
+  --rm-card-h: 296px;
+  --rm-step-1: min(36vw, 160px);
+  --rm-step-2: min(54vw, 248px);
+  --rm-dot: rgba(17, 24, 39, 0.2);
+  --rm-dot-active: #111827;
+
+  position: relative;
+  width: 100%;
+  padding: 28px 0 60px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+@media (min-width: 640px) {
+  .projects-wrapper.rm-wrapper {
+    --rm-card-w: 312px;
+    --rm-card-h: 348px;
+    --rm-step-1: 215px;
+    --rm-step-2: 360px;
+  }
+}
+
+@media (min-width: 960px) {
+  .projects-wrapper.rm-wrapper {
+    --rm-card-w: 356px;
+    --rm-card-h: 342px;
+    --rm-step-1: clamp(260px, 24vw, 310px);
+    --rm-step-2: clamp(460px, 40vw, 540px);
+  }
+}
+
+@media (min-width: 1280px) {
+  .projects-wrapper.rm-wrapper {
+    --rm-card-w: clamp(404px, 25vw, 444px);
+    --rm-card-h: 308px;
+    --rm-step-1: clamp(330px, 24.5vw, 410px);
+    --rm-step-2: clamp(575px, 41.5vw, 750px);
+  }
+}
+
+[data-theme="dark"] .projects-wrapper.rm-wrapper {
+  --rm-dot: rgba(255, 255, 255, 0.22);
+  --rm-dot-active: #f5f5f7;
+}
+
+.rm-layout {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 2vw, 32px);
+  box-sizing: border-box;
+  outline: none;
+}
+
+/* Single flexible row whenever all cards fit without overflowing */
+.rm-track {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: clamp(14px, 1.2vw, 20px);
+  align-items: stretch;
+}
+
+.rm-layout:not(.is-carousel) .rm-card {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: none;
+  min-height: 0;
+}
+
+/* ---------- Per-project subtle tint + accent tokens ---------- */
+
+.rm-card-parchi {
+  --rm-card-bg: #fffbf2;
+  --rm-card-glow: rgba(247, 183, 40, 0.16);
+  --rm-card-border: rgba(214, 152, 20, 0.24);
+  --rm-shine-edge: rgba(214, 152, 20, 0.48);
+  --rm-mono-bg: rgba(247, 183, 40, 0.2);
+  --rm-mono-fg: #593500;
+  --rm-title: #2b1900;
+  --rm-desc: #614d31;
+  --rm-learn-bg: #2b1900;
+  --rm-learn-fg: #fffbf2;
+  --rm-code-bg: rgba(214, 152, 20, 0.12);
+  --rm-code-border: rgba(186, 126, 10, 0.22);
+  --rm-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.rm-card-notify {
+  --rm-card-bg: #f5f9ff;
+  --rm-card-glow: rgba(91, 154, 245, 0.16);
+  --rm-card-border: rgba(74, 134, 232, 0.24);
+  --rm-shine-edge: rgba(74, 134, 232, 0.46);
+  --rm-mono-bg: rgba(91, 154, 245, 0.2);
+  --rm-mono-fg: #0e2a54;
+  --rm-title: #0d2240;
+  --rm-desc: #465b78;
+  --rm-learn-bg: #0d2240;
+  --rm-learn-fg: #f5f9ff;
+  --rm-code-bg: rgba(91, 154, 245, 0.12);
+  --rm-code-border: rgba(59, 118, 212, 0.22);
+  --rm-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.rm-card-breathe {
+  --rm-card-bg: #f2fbf7;
+  --rm-card-glow: rgba(78, 188, 162, 0.16);
+  --rm-card-border: rgba(56, 162, 138, 0.24);
+  --rm-shine-edge: rgba(56, 162, 138, 0.46);
+  --rm-mono-bg: rgba(78, 188, 162, 0.22);
+  --rm-mono-fg: #0d3a32;
+  --rm-title: #0c2e28;
+  --rm-desc: #3f635c;
+  --rm-learn-bg: #0c2e28;
+  --rm-learn-fg: #f2fbf7;
+  --rm-code-bg: rgba(78, 188, 162, 0.12);
+  --rm-code-border: rgba(45, 138, 118, 0.22);
+  --rm-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.rm-card-restro-app {
+  --rm-card-bg: #fff7f4;
+  --rm-card-glow: rgba(236, 132, 104, 0.16);
+  --rm-card-border: rgba(212, 104, 76, 0.24);
+  --rm-shine-edge: rgba(212, 104, 76, 0.46);
+  --rm-mono-bg: rgba(236, 132, 104, 0.22);
+  --rm-mono-fg: #4a1c12;
+  --rm-title: #3b170f;
+  --rm-desc: #6e4e47;
+  --rm-learn-bg: #3b170f;
+  --rm-learn-fg: #fff7f4;
+  --rm-code-bg: rgba(236, 132, 104, 0.12);
+  --rm-code-border: rgba(196, 92, 68, 0.22);
+  --rm-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.rm-card-mori- {
+  --rm-card-bg: #f4f8f6;
+  --rm-card-glow: rgba(42, 112, 82, 0.14);
+  --rm-card-border: rgba(34, 88, 66, 0.2);
+  --rm-shine-edge: rgba(42, 112, 82, 0.42);
+  --rm-mono-bg: rgba(23, 56, 42, 0.14);
+  --rm-mono-fg: #11261d;
+  --rm-title: #11261d;
+  --rm-desc: #486157;
+  --rm-learn-bg: #11261d;
+  --rm-learn-fg: #f4f8f6;
+  --rm-code-bg: rgba(23, 56, 42, 0.08);
+  --rm-code-border: rgba(23, 56, 42, 0.18);
+  --rm-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+/* Dark theme card overrides */
+[data-theme="dark"] .rm-card {
+  --tech-monochrome: #f5f5f7;
+  --rm-card-bg: #222429;
+  --rm-title: #f5f5f7;
+  --rm-desc: #a7acb7;
+  --rm-learn-bg: #f5f5f7;
+  --rm-learn-fg: #16181d;
+  --rm-code-bg: rgba(255, 255, 255, 0.07);
+  --rm-code-border: rgba(255, 255, 255, 0.14);
+  --rm-shadow: none;
+}
+
+[data-theme="dark"] .rm-card-parchi {
+  --rm-card-bg: #24211c;
+  --rm-card-glow: rgba(247, 183, 40, 0.14);
+  --rm-card-border: rgba(247, 183, 40, 0.22);
+  --rm-shine-edge: rgba(255, 212, 102, 0.48);
+  --rm-mono-bg: rgba(247, 183, 40, 0.2);
+  --rm-mono-fg: #ffd970;
+}
+
+[data-theme="dark"] .rm-card-notify {
+  --rm-card-bg: #1d222b;
+  --rm-card-glow: rgba(91, 154, 245, 0.15);
+  --rm-card-border: rgba(126, 178, 252, 0.22);
+  --rm-shine-edge: rgba(164, 204, 255, 0.48);
+  --rm-mono-bg: rgba(91, 154, 245, 0.2);
+  --rm-mono-fg: #a9ceff;
+}
+
+[data-theme="dark"] .rm-card-breathe {
+  --rm-card-bg: #1c2423;
+  --rm-card-glow: rgba(78, 188, 162, 0.14);
+  --rm-card-border: rgba(114, 212, 188, 0.2);
+  --rm-shine-edge: rgba(154, 232, 212, 0.46);
+  --rm-mono-bg: rgba(78, 188, 162, 0.2);
+  --rm-mono-fg: #9cead6;
+}
+
+[data-theme="dark"] .rm-card-restro-app {
+  --rm-card-bg: #251f1e;
+  --rm-card-glow: rgba(236, 132, 104, 0.14);
+  --rm-card-border: rgba(242, 156, 132, 0.2);
+  --rm-shine-edge: rgba(255, 190, 170, 0.46);
+  --rm-mono-bg: rgba(236, 132, 104, 0.2);
+  --rm-mono-fg: #ffc0ad;
+}
+
+[data-theme="dark"] .rm-card-mori- {
+  --rm-card-bg: #1a211e;
+  --rm-card-glow: rgba(68, 166, 122, 0.14);
+  --rm-card-border: rgba(108, 198, 156, 0.18);
+  --rm-shine-edge: rgba(146, 224, 186, 0.44);
+  --rm-mono-bg: rgba(88, 178, 136, 0.18);
+  --rm-mono-fg: #b6ebd2;
+}
+
+/* ---------- Card Shell ---------- */
+
+.rm-card {
+  --tech-monochrome: #111827;
+  --rm-mx: 50%;
+  --rm-my: 50%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: clamp(17px, 1.35vw, 22px);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 0% 0%, var(--rm-card-glow) 0%, transparent 62%),
+    var(--rm-card-bg);
+  border: 1px solid var(--rm-card-border);
+  box-shadow: var(--rm-shadow);
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: border-color 260ms ease;
+}
+
+.rm-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Desktop ultra-subtle cursor-tracking border-only shine aligned directly on the active 1px border */
+@media (hover: hover) and (pointer: fine) {
+  .rm-layout.is-carousel .rm-card.is-active::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: 20px;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 2;
+    padding: 1px;
+    background: radial-gradient(
+      220px circle at var(--rm-mx) var(--rm-my),
+      var(--rm-shine-edge),
+      transparent 70%
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    transition: opacity 320ms ease;
+  }
+
+  .rm-layout.is-carousel .rm-card.is-active:hover::after {
+    opacity: 1;
+  }
+}
+
+.rm-card:focus-visible {
+  outline: 2px solid #0a84ff;
+  outline-offset: 3px;
+}
+
+/* ---------- Title Row ---------- */
+
+.rm-title-row {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.rm-logo {
+  flex: none;
+  width: clamp(34px, 2.5vw, 42px);
+  height: clamp(34px, 2.5vw, 42px);
+  border-radius: 22%;
+  object-fit: contain;
+}
+
+.rm-card-restro-app .rm-logo {
+  border-radius: 0;
+}
+
+[data-theme="dark"] .rm-card-mori- .rm-logo {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.rm-logo-mono {
+  display: grid;
+  place-items: center;
+  font-size: clamp(15px, 1.15vw, 17px);
+  font-weight: 800;
+  background: var(--rm-mono-bg);
+  color: var(--rm-mono-fg);
+}
+
+.rm-title {
+  margin: 0;
+  padding-bottom: 2px;
+  font-size: clamp(1.22rem, 1.35vw, 1.48rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.32;
+  color: var(--rm-title);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rm-desc {
+  flex-shrink: 0;
+  margin: 0;
+  font-size: clamp(0.86rem, 0.9vw, 0.98rem);
+  font-weight: 600;
+  line-height: 1.42;
+  color: var(--rm-desc);
+}
+
+.rm-long-desc {
+  flex-shrink: 0;
+  margin: 0;
+  font-size: clamp(0.84rem, 0.86vw, 0.94rem);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--rm-desc);
+  opacity: 0.9;
+}
+
+/* ---------- Bottom Section: Divider cleanly separates Desc from Stack + Buttons ---------- */
+
+.rm-footer {
+  flex-shrink: 0;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid rgba(0, 0, 0, 0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+[data-theme="dark"] .rm-footer {
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+.rm-stack {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  min-height: 24px;
+}
+
+.rm-stack .shared-tech-capsule {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  max-width: none;
+  margin-left: 0;
+  overflow: visible;
+  gap: clamp(8px, 0.7vw, 11px);
+  min-height: 24px;
+}
+
+.rm-stack .shared-tech-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(19px, 1.35vw, 22px);
+  height: clamp(19px, 1.35vw, 22px);
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+
+.rm-stack .shared-tech-icon:hover {
+  transform: none;
+}
+
+.rm-stack .shared-tech-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.rm-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.rm-btn {
+  flex: 0 0 auto;
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 33px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.79rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  white-space: nowrap;
+  box-sizing: border-box;
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+/* On desktop cards, icons (left) and Launch / View Code (right) share one crisp footer row */
+@media (min-width: 1280px) {
+  .rm-footer {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .rm-stack .shared-tech-capsule {
+    flex-wrap: nowrap;
+    gap: 7px;
+  }
+
+  .rm-stack .shared-tech-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .rm-actions {
+    margin-left: auto;
+    justify-content: flex-end;
+    gap: 7px;
+  }
+
+  .rm-btn {
+    height: 32px;
+    padding: 0 11px;
+    font-size: 0.77rem;
+  }
+}
+
+.rm-btn svg {
+  display: block;
+  flex: none;
+}
+
+.rm-btn:not(:disabled):hover,
+.rm-btn:not(:disabled):active {
+  transform: none;
+}
+
+/* Primary Liquid Glass button (Launch) */
+.rm-btn-learn {
+  border: 1px solid rgba(17, 24, 39, 0.12);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--rm-title);
+}
+
+.rm-btn-learn:not(:disabled):hover {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(17, 24, 39, 0.18);
+}
+
+[data-theme="dark"] .rm-btn-learn {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .rm-btn-learn:not(:disabled):hover {
+  border-color: rgba(255, 255, 255, 0.34);
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.rm-btn-learn:disabled {
+  border-color: rgba(17, 24, 39, 0.08);
+  background: rgba(255, 255, 255, 0.32);
+  color: rgba(17, 24, 39, 0.32);
+  cursor: not-allowed;
+}
+
+[data-theme="dark"] .rm-btn-learn:disabled {
+  border-color: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* Secondary Clear Liquid Glass button (View Code) */
+.rm-btn-code {
+  padding-right: 12px;
+  border: 1px solid rgba(17, 24, 39, 0.1);
+  background: rgba(255, 255, 255, 0.45);
+  color: var(--rm-title);
+}
+
+.rm-btn-code:hover {
+  border-color: rgba(17, 24, 39, 0.16);
+  background: rgba(255, 255, 255, 0.72);
+}
+
+[data-theme="dark"] .rm-btn-code {
+  border-color: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+[data-theme="dark"] .rm-btn-code:hover {
+  border-color: rgba(255, 255, 255, 0.26);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ---------- Overflow / Swipeable Cover Flow deck ---------- */
+
+.rm-layout.is-carousel {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.rm-layout.is-carousel .rm-track {
+  position: relative;
+  width: 100%;
+  height: calc(var(--rm-card-h) + 32px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 900px;
+  perspective-origin: center center;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.rm-layout.is-carousel .rm-track.is-dragging .rm-card {
+  transition: none !important;
+}
+
+.rm-layout.is-carousel .rm-card {
+  position: absolute;
+  width: var(--rm-card-w);
+  height: var(--rm-card-h);
+  padding: 20px 18px 18px;
+  gap: 10px;
+  transform-origin: center center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform, filter, opacity;
+  transition:
+    transform 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 420ms ease,
+    opacity 380ms ease,
+    box-shadow 380ms ease;
+}
+
+.rm-layout.is-carousel .rm-desc {
+  font-weight: 600;
+  color: var(--rm-title);
+  opacity: 0.9;
+}
+
+.rm-layout.is-carousel .rm-card.is-active {
+  box-shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.28);
+}
+
+[data-theme="dark"] .rm-layout.is-carousel .rm-card.is-active {
+  box-shadow: 0 24px 52px -16px rgba(0, 0, 0, 0.72);
+}
+
+.rm-layout.is-carousel .rm-card:not(.is-active) {
+  box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+}
+
+/* Tapping anywhere on a side card (even over its buttons/icons) brings it front */
+.rm-layout.is-carousel .rm-card:not(.is-active) > * {
+  pointer-events: none;
+}
+
+/* Keep icons and buttons comfortable on narrow phones */
+@media (max-width: 639px) {
+  .rm-layout.is-carousel .rm-card {
+    padding: 16px 16px 15px;
+    gap: 8px;
+  }
+
+  .rm-layout.is-carousel .rm-footer {
+    padding-top: 11px;
+    gap: 11px;
+  }
+
+  .rm-layout.is-carousel .rm-desc {
+    font-size: 0.8rem;
+  }
+
+  .rm-layout.is-carousel .rm-long-desc {
+    font-size: 0.76rem;
+    line-height: 1.44;
+  }
+
+  .rm-layout.is-carousel .rm-stack .shared-tech-capsule {
+    gap: 9px;
+  }
+
+  .rm-layout.is-carousel .rm-stack .shared-tech-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .rm-layout.is-carousel .rm-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 33px;
+    padding: 0 12px;
+    font-size: 0.76rem;
+  }
+}
+
+.rm-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.rm-dot {
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--rm-dot);
+  cursor: pointer;
+  transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1), background-color 220ms ease;
+}
+
+.rm-dot.is-active {
+  width: 20px;
+  background: var(--rm-dot-active);
+}
+
+@media (max-width: 768px) {
+  .projects-wrapper.rm-wrapper {
+    padding: 16px 0 46px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rm-card,
+  .rm-dot,
+  .rm-btn,
+  .rm-stack .shared-tech-icon {
+    transition: none;
+  }
+}

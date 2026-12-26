@@ -7,7 +7,7 @@ export const projects: Project[] = [
     cardTextColor: "#15202b",
     descr: "A Personal Finance App to Track Your Spends",
     longDescr:
-      "I designed and built a personal finance app with Flutter and Figma as a learning project. Encouraged by positive feedback from peers, I continued refining it while exploring Flutter's state management and animation capabilities. The experience strengthened my passion for using Flutter to create engaging mobile experiences.",
+      "End-to-end personal finance app designed in Figma and built with Flutter. Architected around clean state management and fluid animations, iterated continuously based on user feedback.",
     langUsed: ["flutter", "figma"],
     giturl: "https://github.com/mstech66",
     categories: ["Mobile"],
@@ -20,7 +20,7 @@ export const projects: Project[] = [
     giturl: "https://github.com/mstech66/notify-android",
     descr: "Digital Noticeboard in palm of your hands",
     longDescr:
-      "Notify is an app that digitizes everyday noticeboards, making it easier to share updates with the right audience. It uses Firebase Cloud Messaging topic-based notifications to deliver notices only to relevant recipients and includes an admin dashboard for sending announcements to students.",
+      "Digital noticeboard built for targeted delivery. Uses Firebase Cloud Messaging topic-based routing to push updates to relevant audiences, paired with a web admin dashboard for publishing announcements.",
     langUsed: ["android", "kotlin", "firebase", "node", "js", "css"],
     categories: ["Mobile"],
     compatibility: "Android, FCM Cloud, Web Dashboard",

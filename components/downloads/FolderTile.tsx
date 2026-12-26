@@ -15,6 +15,7 @@ export default function FolderTile({ folder, contents, onOpen }: FolderTileProps
     <button
       type="button"
       className="dl-folder"
+      data-folder={folder.key}
       style={folderVars(folder)}
       onClick={onOpen}
       aria-haspopup="dialog"

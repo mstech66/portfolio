@@ -110,8 +110,18 @@ export function FolderSymbol({ folder }: { folder: FolderKey }) {
 export function MiniFolder({ back, front, size = 20 }: { back: string; front: string; size?: number }) {
   return (
     <svg width={size} height={(size * 200) / 260} viewBox="0 0 260 200" aria-hidden="true" style={{ flex: "none" }}>
-      <path d={FOLDER_BACK_PATH} fill={back} />
-      <rect x="0" y="44" width="260" height="156" rx="14" fill={front} />
+      <path d={FOLDER_BACK_PATH} fill={back} fillOpacity={0.85} />
+      <rect
+        x="4"
+        y="46"
+        width="252"
+        height="150"
+        rx="14"
+        fill={front}
+        fillOpacity={0.78}
+        stroke="rgba(255, 255, 255, 0.55)"
+        strokeWidth={6}
+      />
     </svg>
   );
 }

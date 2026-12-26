@@ -90,6 +90,129 @@
   aspect-ratio: 260 / 200;
   container-type: inline-size;
   perspective: 700px;
+  isolation: isolate;
+}
+
+/* Per-folder frosted glass palettes (light theme) */
+.dl-folder[data-folder="wallpapers"] {
+  --dl-back-fill: #d8c7ab;
+  --dl-back-stroke: rgba(255, 255, 255, 0.55);
+  --dl-glass-top: rgba(255, 252, 246, 0.68);
+  --dl-glass-bottom: rgba(235, 220, 194, 0.5);
+  --dl-glass-sheen: rgba(255, 255, 255, 0.55);
+  --dl-glass-border: rgba(255, 255, 255, 0.88);
+  --dl-glass-edge: rgba(168, 142, 104, 0.3);
+  --dl-glass-shadow: rgba(145, 118, 78, 0.32);
+  --dl-glass-symbol: rgba(132, 108, 74, 0.48);
+  --dl-glass-symbol-hl: rgba(255, 255, 255, 0.72);
+  --dl-groove-dark: rgba(132, 108, 74, 0.14);
+  --dl-groove-light: rgba(255, 255, 255, 0.62);
+}
+
+.dl-folder[data-folder="assets"] {
+  --dl-back-fill: #4e565e;
+  --dl-back-stroke: rgba(255, 255, 255, 0.22);
+  --dl-glass-top: rgba(142, 156, 166, 0.54);
+  --dl-glass-bottom: rgba(66, 76, 86, 0.64);
+  --dl-glass-sheen: rgba(255, 255, 255, 0.34);
+  --dl-glass-border: rgba(255, 255, 255, 0.52);
+  --dl-glass-edge: rgba(34, 42, 50, 0.28);
+  --dl-glass-shadow: rgba(30, 38, 46, 0.36);
+  --dl-glass-symbol: rgba(255, 255, 255, 0.48);
+  --dl-glass-symbol-hl: rgba(0, 0, 0, 0.16);
+  --dl-groove-dark: rgba(0, 0, 0, 0.16);
+  --dl-groove-light: rgba(255, 255, 255, 0.26);
+}
+
+.dl-folder[data-folder="apps"] {
+  --dl-back-fill: #7d8fd6;
+  --dl-back-stroke: rgba(255, 255, 255, 0.55);
+  --dl-glass-top: rgba(218, 226, 255, 0.64);
+  --dl-glass-bottom: rgba(146, 164, 232, 0.52);
+  --dl-glass-sheen: rgba(255, 255, 255, 0.52);
+  --dl-glass-border: rgba(255, 255, 255, 0.84);
+  --dl-glass-edge: rgba(94, 112, 194, 0.28);
+  --dl-glass-shadow: rgba(92, 110, 196, 0.34);
+  --dl-glass-symbol: rgba(74, 92, 174, 0.46);
+  --dl-glass-symbol-hl: rgba(255, 255, 255, 0.68);
+  --dl-groove-dark: rgba(68, 86, 164, 0.14);
+  --dl-groove-light: rgba(255, 255, 255, 0.62);
+}
+
+.dl-folder[data-folder="resume"] {
+  --dl-back-fill: #64995a;
+  --dl-back-stroke: rgba(255, 255, 255, 0.48);
+  --dl-glass-top: rgba(204, 236, 196, 0.62);
+  --dl-glass-bottom: rgba(118, 172, 108, 0.52);
+  --dl-glass-sheen: rgba(255, 255, 255, 0.48);
+  --dl-glass-border: rgba(255, 255, 255, 0.8);
+  --dl-glass-edge: rgba(72, 122, 64, 0.28);
+  --dl-glass-shadow: rgba(66, 116, 58, 0.32);
+  --dl-glass-symbol: rgba(48, 92, 42, 0.46);
+  --dl-glass-symbol-hl: rgba(255, 255, 255, 0.6);
+  --dl-groove-dark: rgba(46, 88, 40, 0.14);
+  --dl-groove-light: rgba(255, 255, 255, 0.56);
+}
+
+/* Per-folder frosted glass palettes (dark theme) */
+[data-theme="dark"] .dl-folder[data-folder="wallpapers"] {
+  --dl-back-fill: rgba(210, 190, 156, 0.34);
+  --dl-back-stroke: rgba(255, 245, 228, 0.22);
+  --dl-glass-top: rgba(246, 234, 214, 0.32);
+  --dl-glass-bottom: rgba(196, 174, 138, 0.2);
+  --dl-glass-sheen: rgba(255, 248, 236, 0.22);
+  --dl-glass-border: rgba(255, 245, 228, 0.38);
+  --dl-glass-edge: rgba(255, 245, 228, 0.12);
+  --dl-glass-shadow: rgba(0, 0, 0, 0.45);
+  --dl-glass-symbol: rgba(255, 246, 232, 0.58);
+  --dl-glass-symbol-hl: rgba(0, 0, 0, 0.28);
+  --dl-groove-dark: rgba(0, 0, 0, 0.26);
+  --dl-groove-light: rgba(255, 245, 228, 0.2);
+}
+
+[data-theme="dark"] .dl-folder[data-folder="assets"] {
+  --dl-back-fill: rgba(108, 118, 130, 0.32);
+  --dl-back-stroke: rgba(255, 255, 255, 0.18);
+  --dl-glass-top: rgba(154, 166, 178, 0.3);
+  --dl-glass-bottom: rgba(74, 82, 94, 0.34);
+  --dl-glass-sheen: rgba(255, 255, 255, 0.2);
+  --dl-glass-border: rgba(255, 255, 255, 0.3);
+  --dl-glass-edge: rgba(255, 255, 255, 0.1);
+  --dl-glass-shadow: rgba(0, 0, 0, 0.5);
+  --dl-glass-symbol: rgba(242, 245, 250, 0.56);
+  --dl-glass-symbol-hl: rgba(0, 0, 0, 0.32);
+  --dl-groove-dark: rgba(0, 0, 0, 0.32);
+  --dl-groove-light: rgba(255, 255, 255, 0.16);
+}
+
+[data-theme="dark"] .dl-folder[data-folder="apps"] {
+  --dl-back-fill: rgba(124, 142, 224, 0.34);
+  --dl-back-stroke: rgba(224, 232, 255, 0.24);
+  --dl-glass-top: rgba(176, 190, 252, 0.32);
+  --dl-glass-bottom: rgba(114, 132, 214, 0.2);
+  --dl-glass-sheen: rgba(232, 238, 255, 0.22);
+  --dl-glass-border: rgba(224, 232, 255, 0.38);
+  --dl-glass-edge: rgba(180, 196, 255, 0.12);
+  --dl-glass-shadow: rgba(0, 0, 0, 0.48);
+  --dl-glass-symbol: rgba(234, 240, 255, 0.58);
+  --dl-glass-symbol-hl: rgba(0, 0, 0, 0.28);
+  --dl-groove-dark: rgba(0, 0, 0, 0.28);
+  --dl-groove-light: rgba(224, 232, 255, 0.2);
+}
+
+[data-theme="dark"] .dl-folder[data-folder="resume"] {
+  --dl-back-fill: rgba(102, 162, 92, 0.34);
+  --dl-back-stroke: rgba(218, 245, 212, 0.24);
+  --dl-glass-top: rgba(154, 212, 142, 0.3);
+  --dl-glass-bottom: rgba(90, 146, 80, 0.2);
+  --dl-glass-sheen: rgba(224, 248, 218, 0.2);
+  --dl-glass-border: rgba(218, 245, 212, 0.34);
+  --dl-glass-edge: rgba(180, 232, 170, 0.12);
+  --dl-glass-shadow: rgba(0, 0, 0, 0.48);
+  --dl-glass-symbol: rgba(228, 248, 222, 0.58);
+  --dl-glass-symbol-hl: rgba(0, 0, 0, 0.28);
+  --dl-groove-dark: rgba(0, 0, 0, 0.28);
+  --dl-groove-light: rgba(218, 245, 212, 0.18);
 }
 
 .dl-folder-back {
@@ -98,18 +221,22 @@
   width: 100%;
   height: 100%;
   display: block;
-  fill: var(--dl-back);
+  fill: var(--dl-back-fill, var(--dl-back));
+  stroke: var(--dl-back-stroke, transparent);
+  stroke-width: 1.5;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.1));
 }
 
 .dl-folder-contents {
   position: absolute;
   left: 0;
   right: 0;
-  top: 10cqw;
+  top: 9cqw;
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  gap: 3cqw;
+  gap: 2.5cqw;
+  z-index: 1;
   transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -118,43 +245,86 @@
   left: 0;
   right: 0;
   bottom: 0;
-  height: 60cqw;
-  border-radius: 5.4cqw;
+  height: 59cqw;
+  z-index: 2;
+  border-radius: 5.8cqw;
+  border: 1px solid var(--dl-glass-border, rgba(255, 255, 255, 0.65));
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--dl-emboss);
-  background: linear-gradient(180deg, var(--dl-front-top) 0%, var(--dl-front-bottom) 100%);
-  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.45), 0 -2px 10px rgba(0, 0, 0, 0.18);
+  color: var(--dl-glass-symbol, var(--dl-emboss));
+  background:
+    linear-gradient(
+      128deg,
+      var(--dl-glass-sheen, rgba(255, 255, 255, 0.35)) 0%,
+      rgba(255, 255, 255, 0.08) 38%,
+      rgba(255, 255, 255, 0) 64%
+    ),
+    linear-gradient(180deg, var(--dl-glass-top, var(--dl-front-top)) 0%, var(--dl-glass-bottom, var(--dl-front-bottom)) 100%);
+  backdrop-filter: blur(11px) saturate(145%);
+  -webkit-backdrop-filter: blur(11px) saturate(145%);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.72),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.22),
+    0 0 0 0.5px var(--dl-glass-edge, rgba(0, 0, 0, 0.12)),
+    0 -2px 12px rgba(0, 0, 0, 0.07),
+    0 14px 28px -12px var(--dl-glass-shadow, rgba(0, 0, 0, 0.28));
   transform-origin: bottom center;
-  transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 300ms ease;
+}
+
+/* Subtle bottom embossed grooves matching the reference frosted glass folders */
+.dl-folder-front::after {
+  content: "";
+  position: absolute;
+  left: 7cqw;
+  right: 7cqw;
+  bottom: 5.5cqw;
+  height: 3.2cqw;
+  border-top: 1px solid var(--dl-groove-dark, rgba(0, 0, 0, 0.12));
+  border-bottom: 1px solid var(--dl-groove-dark, rgba(0, 0, 0, 0.12));
+  box-shadow:
+    inset 0 1px 0 var(--dl-groove-light, rgba(255, 255, 255, 0.45)),
+    0 1px 0 var(--dl-groove-light, rgba(255, 255, 255, 0.45));
+  opacity: 0.75;
+  pointer-events: none;
 }
 
 .dl-folder-symbol {
   width: 20cqw;
   height: 20cqw;
-  filter: drop-shadow(0 1px 0 var(--dl-emboss-hl));
+  margin-bottom: 3cqw;
+  filter: drop-shadow(0 1px 0 var(--dl-glass-symbol-hl, var(--dl-emboss-hl)));
 }
 
 .dl-folder:hover .dl-folder-contents,
 .dl-folder:focus-visible .dl-folder-contents {
-  transform: translateY(-14.6cqw);
+  transform: translateY(-13.5cqw);
 }
 
 .dl-folder:hover .dl-folder-front,
 .dl-folder:focus-visible .dl-folder-front {
   transform: rotateX(-16deg);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.82),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.28),
+    0 0 0 0.5px var(--dl-glass-edge, rgba(0, 0, 0, 0.12)),
+    0 -4px 16px rgba(0, 0, 0, 0.1),
+    0 18px 34px -14px var(--dl-glass-shadow, rgba(0, 0, 0, 0.34));
 }
 
-/* What peeks out of each folder */
+/* What peeks out of each folder (taller so colors bleed through the frosted glass) */
 .dl-peek-card {
   display: block;
-  width: 43cqw;
-  height: 32cqw;
-  border-radius: 3.5cqw;
+  width: 44cqw;
+  height: 40cqw;
+  border-radius: 4.2cqw;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.5);
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+  border: 1.1cqw solid rgba(255, 255, 255, 0.92);
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
 }
 
 .dl-peek-card img,
@@ -163,38 +333,48 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  border-radius: 3cqw;
 }
 
 .dl-peek-blank {
-  background: rgba(255, 255, 255, 0.35);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(226, 232, 240, 0.58));
+}
+
+.dl-folder[data-folder="wallpapers"] .dl-peek-blank {
+  background: linear-gradient(135deg, #f3e4cb, #d9bc94);
+}
+
+.dl-folder[data-folder="assets"] .dl-peek-blank {
+  background: linear-gradient(135deg, #eef2f6, #cbd5e1);
 }
 
 .dl-peek-icon {
   display: block;
-  width: 31cqw;
-  height: 31cqw;
-  filter: drop-shadow(0 1px 1px rgba(20, 23, 43, 0.3)) drop-shadow(0 6px 10px rgba(20, 23, 43, 0.35));
+  width: 35cqw;
+  height: 35cqw;
+  filter: drop-shadow(0 1px 1px rgba(20, 23, 43, 0.22)) drop-shadow(0 8px 14px rgba(20, 23, 43, 0.26));
 }
 
 .dl-peek-left {
-  transform: rotate(-6deg) translateY(2.3cqw);
+  transform: rotate(-7deg) translateY(2.2cqw);
 }
 
 .dl-peek-right {
-  transform: rotate(6deg);
+  transform: rotate(7deg);
 }
 
 .dl-peek-paper {
   display: flex;
   flex-direction: column;
   gap: 2cqw;
-  width: 65cqw;
-  height: 48cqw;
-  padding: 4.6cqw 5.4cqw;
+  width: 66cqw;
+  height: 52cqw;
+  padding: 4.8cqw 5.6cqw;
   box-sizing: border-box;
-  border-radius: 3cqw;
+  border-radius: 3.4cqw;
   background: #ffffff;
-  box-shadow: 0 6px 14px rgba(15, 26, 13, 0.3);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 8px 18px rgba(15, 26, 13, 0.2);
   transform: rotate(-3deg);
   text-align: left;
 }
