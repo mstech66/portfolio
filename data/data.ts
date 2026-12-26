@@ -46,7 +46,7 @@ export const projects: Project[] = [
     descr: "Lunch ordering website for St. Joseph's",
     longDescr:
       "As a freelance project, I built a Next.js website that lets students place lunch orders securely. It uses Stripe for payments in Canada, and, as requested, stores order information in Google Sheets.",
-    langUsed: ["nextjs", "react", "js", "tailwind", "sheets", "stripe", "vercel"],
+    langUsed: ["nextjs", "react", "tailwind", "sheets", "stripe", "vercel"],
     categories: ["Web"],
     compatibility: "Web, Mobile Checkout, Stripe, Sheets",
   },

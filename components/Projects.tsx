@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import ProjectDialog from "./ProjectDialog";
 import TechCapsule from "./TechCapsule";
 import ExternalArrowIcon from "./ExternalArrowIcon";
@@ -16,7 +17,7 @@ function slugify(value: string) {
   return value.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 }
 
-/** Circular signed distance so the Cover Flow fan stays balanced around any active item. */
+/** Circular signed distance so the mobile Cover Flow fan stays balanced. */
 function getRelativeOffset(index: number, active: number, total: number) {
   let diff = index - active;
   const half = total / 2;
@@ -31,8 +32,13 @@ export default function Projects() {
   const [dialogProject, setDialogProject] = useState<Project | null>(null);
   const [dragProgress, setDragProgress] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
-  const [stepUnitPx, setStepUnitPx] = useState(180);
+  const [isCarousel, setIsCarousel] = useState(false);
+  const [stepUnitPx, setStepUnitPx] = useState(160);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
+
   const layoutRef = useRef<HTMLDivElement | null>(null);
+  const trackRef = useRef<HTMLDivElement | null>(null);
 
   const dragRef = useRef<{
     pointerId: number | null;
@@ -49,24 +55,44 @@ export default function Projects() {
   });
 
   useEffect(() => {
-    const el = layoutRef.current;
-    if (!el) return;
-
-    const updateStep = () => {
-      setStepUnitPx(Math.max(110, Math.min(260, el.clientWidth * 0.28)));
+    const mq = window.matchMedia("(max-width: 1023px)");
+    const updateMode = () => {
+      setIsCarousel(mq.matches);
+      if (layoutRef.current) {
+        setStepUnitPx(Math.max(110, Math.min(220, layoutRef.current.clientWidth * 0.28)));
+      }
     };
 
-    updateStep();
-
-    if (typeof ResizeObserver !== "undefined") {
-      const observer = new ResizeObserver(updateStep);
-      observer.observe(el);
-      return () => observer.disconnect();
+    updateMode();
+    if (mq.addEventListener) {
+      mq.addEventListener("change", updateMode);
+      return () => mq.removeEventListener("change", updateMode);
     }
-
-    window.addEventListener("resize", updateStep);
-    return () => window.removeEventListener("resize", updateStep);
+    mq.addListener(updateMode);
+    return () => mq.removeListener(updateMode);
   }, []);
+
+  const updateScrollEdges = useCallback(() => {
+    const el = trackRef.current;
+    if (!el || isCarousel) return;
+    setCanScrollLeft(el.scrollLeft > 4);
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  }, [isCarousel]);
+
+  useEffect(() => {
+    updateScrollEdges();
+    window.addEventListener("resize", updateScrollEdges);
+    return () => window.removeEventListener("resize", updateScrollEdges);
+  }, [updateScrollEdges]);
+
+  const scrollRow = (direction: -1 | 1) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const card = el.querySelector<HTMLElement>(".rm-card");
+    const gap = parseFloat(window.getComputedStyle(el).columnGap || "16") || 16;
+    const amount = (card ? card.offsetWidth : 360) + gap;
+    el.scrollBy({ left: direction * amount, behavior: "smooth" });
+  };
 
   const step = useCallback(
     (delta: number) => {
@@ -78,14 +104,17 @@ export default function Projects() {
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (e.key === "ArrowLeft") {
       e.preventDefault();
-      step(-1);
+      if (isCarousel) step(-1);
+      else scrollRow(-1);
     } else if (e.key === "ArrowRight") {
       e.preventDefault();
-      step(1);
+      if (isCarousel) step(1);
+      else scrollRow(1);
     }
   };
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isCarousel) return;
     if (e.pointerType === "mouse" && e.button !== 0) return;
     const target = e.target as HTMLElement;
     if (target.closest("button, a")) return;
@@ -100,6 +129,7 @@ export default function Projects() {
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isCarousel) return;
     const state = dragRef.current;
     if (state.pointerId !== e.pointerId) return;
 
@@ -122,6 +152,7 @@ export default function Projects() {
   };
 
   const endDrag = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isCarousel) return;
     const state = dragRef.current;
     if (state.pointerId !== e.pointerId) return;
 
@@ -147,7 +178,7 @@ export default function Projects() {
 
   const handleLaunch = (e: React.MouseEvent, project: Project, index: number) => {
     e.stopPropagation();
-    if (index !== activeIndex) {
+    if (isCarousel && index !== activeIndex) {
       setActiveIndex(index);
       return;
     }
@@ -156,7 +187,7 @@ export default function Projects() {
 
   const handleViewCode = (e: React.MouseEvent, project: Project, index: number) => {
     e.stopPropagation();
-    if (index !== activeIndex) {
+    if (isCarousel && index !== activeIndex) {
       setActiveIndex(index);
       return;
     }
@@ -166,6 +197,7 @@ export default function Projects() {
   };
 
   const handleCardMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (isCarousel) return;
     const rect = e.currentTarget.getBoundingClientRect();
     e.currentTarget.style.setProperty("--rm-mx", `${e.clientX - rect.left}px`);
     e.currentTarget.style.setProperty("--rm-my", `${e.clientY - rect.top}px`);
@@ -174,65 +206,68 @@ export default function Projects() {
   const renderCard = (project: Project, index: number) => {
     const slug = slugify(project.title);
     const offset = getRelativeOffset(index, activeIndex, total);
-    const isActive = offset === 0;
+    const isActive = !isCarousel || offset === 0;
 
-    // Continuous signed distance from center (0 = front, ±1 = inner angled, ±2 = outer angled).
-    const t = offset + dragProgress;
-    const absT = Math.abs(t);
-    const signT = t === 0 ? 0 : t > 0 ? 1 : -1;
+    let style: React.CSSProperties | undefined;
 
-    const lerp = (a: number, b: number, p: number) => a + (b - a) * Math.max(0, Math.min(1, p));
+    if (isCarousel) {
+      const t = offset + dragProgress;
+      const absT = Math.abs(t);
+      const signT = t === 0 ? 0 : t > 0 ? 1 : -1;
 
-    let txExpr: string;
-    let tz: number;
-    let ry: number;
-    let scale: number;
-    let brightness: number;
-    let opacity: number;
+      const lerp = (a: number, b: number, p: number) => a + (b - a) * Math.max(0, Math.min(1, p));
 
-    if (absT <= 1) {
-      txExpr = `calc(${t.toFixed(4)} * var(--rm-step-1))`;
-      tz = lerp(0, -76, absT);
-      ry = signT * lerp(0, -34, absT);
-      scale = lerp(1, 0.87, absT);
-      brightness = lerp(1, 0.8, absT);
-      opacity = 1;
-    } else if (absT <= 2) {
-      const p = absT - 1;
-      txExpr = `calc(${signT} * (var(--rm-step-1) + ${p.toFixed(4)} * (var(--rm-step-2) - var(--rm-step-1))))`;
-      tz = lerp(-76, -152, p);
-      ry = signT * lerp(-34, -40, p);
-      scale = lerp(0.87, 0.76, p);
-      brightness = lerp(0.8, 0.62, p);
-      opacity = lerp(1, 0.9, p);
-    } else {
-      const p = Math.min(1, absT - 2);
-      txExpr = `calc(${signT} * (var(--rm-step-2) + ${p.toFixed(4)} * 40px))`;
-      tz = lerp(-152, -210, p);
-      ry = signT * -42;
-      scale = lerp(0.76, 0.68, p);
-      brightness = 0.55;
-      opacity = lerp(0.9, 0, p);
+      let txExpr: string;
+      let tz: number;
+      let ry: number;
+      let scale: number;
+      let brightness: number;
+      let opacity: number;
+
+      if (absT <= 1) {
+        txExpr = `calc(${t.toFixed(4)} * var(--rm-step-1))`;
+        tz = lerp(0, -76, absT);
+        ry = signT * lerp(0, -34, absT);
+        scale = lerp(1, 0.87, absT);
+        brightness = lerp(1, 0.8, absT);
+        opacity = 1;
+      } else if (absT <= 2) {
+        const p = absT - 1;
+        txExpr = `calc(${signT} * (var(--rm-step-1) + ${p.toFixed(4)} * (var(--rm-step-2) - var(--rm-step-1))))`;
+        tz = lerp(-76, -152, p);
+        ry = signT * lerp(-34, -40, p);
+        scale = lerp(0.87, 0.76, p);
+        brightness = lerp(0.8, 0.62, p);
+        opacity = lerp(1, 0.9, p);
+      } else {
+        const p = Math.min(1, absT - 2);
+        txExpr = `calc(${signT} * (var(--rm-step-2) + ${p.toFixed(4)} * 40px))`;
+        tz = lerp(-152, -210, p);
+        ry = signT * -42;
+        scale = lerp(0.76, 0.68, p);
+        brightness = 0.55;
+        opacity = lerp(0.9, 0, p);
+      }
+
+      const zIndex = Math.round(100 - absT * 20);
+
+      style = {
+        transform: `translateX(${txExpr}) translateZ(${tz}px) rotateY(${ry}deg) scale(${scale})`,
+        opacity,
+        zIndex,
+        filter: `brightness(${brightness})`,
+      };
     }
-
-    const zIndex = Math.round(100 - absT * 20);
-
-    const style: React.CSSProperties = {
-      transform: `translateX(${txExpr}) translateZ(${tz}px) rotateY(${ry}deg) scale(${scale})`,
-      opacity,
-      zIndex,
-      filter: `brightness(${brightness})`,
-    };
 
     return (
       <article
         key={project.title}
         className={`rm-card rm-card-${slug}${isActive ? " is-active" : ""}`}
         style={style}
-        aria-hidden={!isActive}
+        aria-hidden={isCarousel ? !isActive : undefined}
         onMouseMove={handleCardMouseMove}
         onClick={() => {
-          if (dragRef.current.moved) return;
+          if (isCarousel && dragRef.current.moved) return;
           if (isActive) setDialogProject(project);
           else setActiveIndex(index);
         }}
@@ -246,31 +281,49 @@ export default function Projects() {
           }
         }}
       >
-        <div className="rm-title-row">
-          {PROJECT_ICONS[slug] ? (
-            <img
-              className="rm-logo"
-              src={PROJECT_ICONS[slug]}
-              alt=""
-              draggable={false}
-            />
-          ) : (
-            <span className="rm-logo rm-logo-mono" aria-hidden="true">
-              {project.title.charAt(0)}
-            </span>
-          )}
-          <h3 className="rm-title">{project.title}</h3>
+        {/* Top macOS window Liquid Glass header */}
+        <header className="rm-win-head">
+          <div className="rm-win-bar">
+            <div className="rm-win-controls" aria-hidden="true">
+              <span className="rm-win-dot rm-dot-red" />
+              <span className="rm-win-dot rm-dot-yellow" />
+              <span className="rm-win-dot rm-dot-green" />
+            </div>
+
+            {project.categories?.length ? (
+              <span className="rm-win-cat">{project.categories.join(" · ")}</span>
+            ) : null}
+          </div>
+
+          <div className="rm-identity">
+            {PROJECT_ICONS[slug] ? (
+              <img
+                className="rm-logo"
+                src={PROJECT_ICONS[slug]}
+                alt=""
+                draggable={false}
+              />
+            ) : (
+              <span className="rm-logo rm-logo-mono" aria-hidden="true">
+                {project.title.charAt(0)}
+              </span>
+            )}
+            <div className="rm-identity-text">
+              <h3 className="rm-title">{project.title}</h3>
+              <p className="rm-desc">{project.descr}</p>
+            </div>
+          </div>
+        </header>
+
+        {/* Middle frosted body */}
+        <div className="rm-win-body">
+          <p className="rm-long-desc">{project.longDescr || project.descr}</p>
         </div>
 
-        <p className="rm-desc">{project.descr}</p>
-
-        {project.longDescr && (
-          <p className="rm-long-desc">{project.longDescr}</p>
-        )}
-
-        <div className="rm-footer">
+        {/* Bottom frosted footer */}
+        <footer className="rm-footer">
           <div className="rm-stack" aria-label={`Built with ${project.langUsed.join(", ")}`}>
-            <TechCapsule values={project.langUsed} />
+            <TechCapsule values={project.langUsed} maxIcons={6} />
           </div>
 
           <div className="rm-actions">
@@ -293,7 +346,7 @@ export default function Projects() {
               <ExternalArrowIcon size={11} />
             </button>
           </div>
-        </div>
+        </footer>
       </article>
     );
   };
@@ -302,14 +355,28 @@ export default function Projects() {
     <section className="projects-wrapper rm-wrapper" id="projects" aria-label="Projects">
       <div
         ref={layoutRef}
-        className="rm-layout is-carousel"
+        className={`rm-layout${isCarousel ? " is-carousel" : " is-inline"}`}
         tabIndex={0}
         onKeyDown={handleKeyDown}
-        aria-roledescription="carousel"
+        aria-roledescription={isCarousel ? "carousel" : undefined}
         aria-label="Featured projects"
       >
+        {!isCarousel && (
+          <button
+            type="button"
+            className="rm-arrow rm-arrow-left"
+            aria-label="Previous projects"
+            disabled={!canScrollLeft}
+            onClick={() => scrollRow(-1)}
+          >
+            <ChevronLeft size={18} aria-hidden="true" />
+          </button>
+        )}
+
         <div
-          className={`rm-track${isDragging ? " is-dragging" : ""}`}
+          ref={trackRef}
+          className={`rm-track${isDragging ? " is-dragging" : ""}${canScrollLeft ? " can-left" : ""}${canScrollRight ? " can-right" : ""}`}
+          onScroll={updateScrollEdges}
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={endDrag}
@@ -318,22 +385,36 @@ export default function Projects() {
           {projects.map(renderCard)}
         </div>
 
-        <div className="rm-dots" role="tablist" aria-label="Choose project">
-          {projects.map((project, index) => {
-            const isSelected = index === activeIndex;
-            return (
-              <button
-                key={project.title}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                aria-label={`Show ${project.title}`}
-                className={`rm-dot${isSelected ? " is-active" : ""}`}
-                onClick={() => setActiveIndex(index)}
-              />
-            );
-          })}
-        </div>
+        {!isCarousel && (
+          <button
+            type="button"
+            className="rm-arrow rm-arrow-right"
+            aria-label="Next projects"
+            disabled={!canScrollRight}
+            onClick={() => scrollRow(1)}
+          >
+            <ChevronRight size={18} aria-hidden="true" />
+          </button>
+        )}
+
+        {isCarousel && (
+          <div className="rm-dots" role="tablist" aria-label="Choose project">
+            {projects.map((project, index) => {
+              const isSelected = index === activeIndex;
+              return (
+                <button
+                  key={project.title}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  aria-label={`Show ${project.title}`}
+                  className={`rm-dot${isSelected ? " is-active" : ""}`}
+                  onClick={() => setActiveIndex(index)}
+                />
+              );
+            })}
+          </div>
+        )}
       </div>
 
       {dialogProject && (
