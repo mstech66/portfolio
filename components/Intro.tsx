@@ -1,5 +1,4 @@
 import React, { useEffect, useState, useRef } from "react";
-import SocialBar from "./SocialBar";
 import { TextFade } from "./core/TextFade";
 import MacMenuBar from "./MacMenuBar";
 
@@ -175,10 +174,10 @@ export default function Intro() {
         isDarkMode={isDarkMode}
         onToggleDarkMode={handleDarkToggle}
       />
-      <TextFade direction="up">
+      <TextFade direction="up" delay={0.05}>
         <h2 className="name">Hi, I'm Manthan!</h2>
       </TextFade>
-      <TextFade direction="down" className="intro-fade-desc">
+      <TextFade direction="up" delay={0.18} className="intro-fade-desc">
         <h3 className="description">
           Software Engineer building products across Development, Testing, and AI
         </h3>
@@ -193,7 +192,7 @@ export default function Intro() {
           ref={macRef}
           className="mac-div"
           style={{
-            backgroundImage: 'url("/assets/images/mac2.png")',
+            backgroundImage: 'url("/assets/images/mac2-clean.png")',
             backgroundPosition: "center",
             backgroundRepeat: "no-repeat",
             backgroundSize: "contain",
@@ -221,13 +220,6 @@ export default function Intro() {
             />
           ))}
         </div>
-      </div>
-
-      <div className="text-center z-10 flex flex-col items-center gap-2 mb-4">
-        <span className="text-lg md:text-xl font-medium tracking-wide" style={{ color: "var(--text-color)" }}>
-          Connect with me
-        </span>
-        <SocialBar />
       </div>
     </div>
   );

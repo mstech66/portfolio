@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import ProjectDialog from "./ProjectDialog";
 import TechCapsule from "./TechCapsule";
 import ExternalArrowIcon from "./ExternalArrowIcon";
 import { projects } from "../data/data";
@@ -8,8 +7,9 @@ import type { Project } from "@/data/types";
 
 const PROJECT_ICONS: Record<string, string> = {
   parchi: "/assets/previews/app_parchi.png",
+  notify: "/assets/previews/app_notify.png",
   breathe: "/assets/previews/app_breathe.png",
-  "restro-app": "/assets/previews/app_restro.png",
+  "restro-app": "/assets/previews/app_restro.png?v=2",
   "mori-": "/assets/previews/app_mori.png",
 };
 
@@ -29,7 +29,6 @@ function getRelativeOffset(index: number, active: number, total: number) {
 export default function Projects() {
   const total = projects.length;
   const [activeIndex, setActiveIndex] = useState(() => Math.floor(total / 2));
-  const [dialogProject, setDialogProject] = useState<Project | null>(null);
   const [dragProgress, setDragProgress] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const [isCarousel, setIsCarousel] = useState(false);
@@ -89,8 +88,8 @@ export default function Projects() {
     const el = trackRef.current;
     if (!el) return;
     const card = el.querySelector<HTMLElement>(".rm-card");
-    const gap = parseFloat(window.getComputedStyle(el).columnGap || "16") || 16;
-    const amount = (card ? card.offsetWidth : 360) + gap;
+    const gap = parseFloat(window.getComputedStyle(el).columnGap || "22") || 22;
+    const amount = (card ? card.offsetWidth : 416) + gap;
     el.scrollBy({ left: direction * amount, behavior: "smooth" });
   };
 
@@ -266,20 +265,27 @@ export default function Projects() {
         style={style}
         aria-hidden={isCarousel ? !isActive : undefined}
         onMouseMove={handleCardMouseMove}
-        onClick={() => {
-          if (isCarousel && dragRef.current.moved) return;
-          if (isActive) setDialogProject(project);
-          else setActiveIndex(index);
-        }}
-        role="button"
-        tabIndex={isActive ? 0 : -1}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            if (isActive) setDialogProject(project);
-            else setActiveIndex(index);
-          }
-        }}
+        onClick={
+          isCarousel && !isActive
+            ? () => {
+                if (dragRef.current.moved) return;
+                setActiveIndex(index);
+              }
+            : undefined
+        }
+        role={isCarousel && !isActive ? "button" : undefined}
+        tabIndex={isCarousel && !isActive ? 0 : undefined}
+        aria-label={isCarousel && !isActive ? `Show ${project.title}` : undefined}
+        onKeyDown={
+          isCarousel && !isActive
+            ? (e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  setActiveIndex(index);
+                }
+              }
+            : undefined
+        }
       >
         {/* Top macOS window Liquid Glass header */}
         <header className="rm-win-head">
@@ -308,11 +314,10 @@ export default function Projects() {
                 {project.title.charAt(0)}
               </span>
             )}
-            <div className="rm-identity-text">
-              <h3 className="rm-title">{project.title}</h3>
-              <p className="rm-desc">{project.descr}</p>
-            </div>
+            <h3 className="rm-title">{project.title}</h3>
           </div>
+
+          <p className="rm-desc">{project.descr}</p>
         </header>
 
         {/* Middle frosted body */}
@@ -343,7 +348,7 @@ export default function Projects() {
               onClick={(e) => handleViewCode(e, project, index)}
             >
               View Code
-              <ExternalArrowIcon size={11} />
+              <ExternalArrowIcon size={12} />
             </button>
           </div>
         </footer>
@@ -352,7 +357,17 @@ export default function Projects() {
   };
 
   return (
-    <section className="projects-wrapper rm-wrapper" id="projects" aria-label="Projects">
+    <section
+      className="projects-wrapper rm-wrapper"
+      id="projects"
+      aria-labelledby="projects-heading"
+    >
+      <div className="rm-section-head">
+        <h2 id="projects-heading" className="rm-section-title">
+          Projects
+        </h2>
+      </div>
+
       <div
         ref={layoutRef}
         className={`rm-layout${isCarousel ? " is-carousel" : " is-inline"}`}
@@ -361,40 +376,47 @@ export default function Projects() {
         aria-roledescription={isCarousel ? "carousel" : undefined}
         aria-label="Featured projects"
       >
-        {!isCarousel && (
-          <button
-            type="button"
-            className="rm-arrow rm-arrow-left"
-            aria-label="Previous projects"
-            disabled={!canScrollLeft}
-            onClick={() => scrollRow(-1)}
-          >
-            <ChevronLeft size={18} aria-hidden="true" />
-          </button>
-        )}
+        <div className="rm-row">
+          {!isCarousel && (
+            <div className="section-label jeans-red-tab rm-projects-tab" aria-hidden="true">
+              <span className="section-title skills-title jeans-tab-text">Projects</span>
+            </div>
+          )}
 
-        <div
-          ref={trackRef}
-          className={`rm-track${isDragging ? " is-dragging" : ""}${canScrollLeft ? " can-left" : ""}${canScrollRight ? " can-right" : ""}`}
-          onScroll={updateScrollEdges}
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={endDrag}
-          onPointerCancel={endDrag}
-        >
-          {projects.map(renderCard)}
+          <div
+            ref={trackRef}
+            className={`rm-track${isDragging ? " is-dragging" : ""}`}
+            onScroll={updateScrollEdges}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={endDrag}
+            onPointerCancel={endDrag}
+          >
+            {projects.map(renderCard)}
+          </div>
         </div>
 
         {!isCarousel && (
-          <button
-            type="button"
-            className="rm-arrow rm-arrow-right"
-            aria-label="Next projects"
-            disabled={!canScrollRight}
-            onClick={() => scrollRow(1)}
-          >
-            <ChevronRight size={18} aria-hidden="true" />
-          </button>
+          <div className="rm-nav" role="group" aria-label="Scroll projects">
+            <button
+              type="button"
+              className="rm-arrow"
+              aria-label="Previous projects"
+              disabled={!canScrollLeft}
+              onClick={() => scrollRow(-1)}
+            >
+              <ChevronLeft size={20} strokeWidth={2.2} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              className="rm-arrow"
+              aria-label="Next projects"
+              disabled={!canScrollRight}
+              onClick={() => scrollRow(1)}
+            >
+              <ChevronRight size={20} strokeWidth={2.2} aria-hidden="true" />
+            </button>
+          </div>
         )}
 
         {isCarousel && (
@@ -416,14 +438,6 @@ export default function Projects() {
           </div>
         )}
       </div>
-
-      {dialogProject && (
-        <ProjectDialog
-          open={Boolean(dialogProject)}
-          handleClose={() => setDialogProject(null)}
-          {...dialogProject}
-        />
-      )}
     </section>
   );
 }

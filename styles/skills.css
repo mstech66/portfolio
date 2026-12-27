@@ -1,0 +1,162 @@
+/* =========================================================
+   Skills — Apple HIG Continuous Squircle App Icon Marquee
+   ========================================================= */
+
+.skills-container.sk-wrapper {
+  /* Soft continuous curvature superellipse (n = 4.4) matching Apple app icon geometry */
+  --sk-squircle-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M100.0 50.0L99.9 65.7L99.7 71.5L99.4 75.8L98.9 79.3L98.2 82.3L97.4 84.9L96.5 87.2L95.4 89.3L94.1 91.1L92.7 92.7L91.1 94.1L89.3 95.4L87.2 96.5L84.9 97.4L82.3 98.2L79.3 98.9L75.8 99.4L71.5 99.7L65.7 99.9L50.0 100.0L34.3 99.9L28.5 99.7L24.2 99.4L20.7 98.9L17.7 98.2L15.1 97.4L12.8 96.5L10.7 95.4L8.9 94.1L7.3 92.7L5.9 91.1L4.6 89.3L3.5 87.2L2.6 84.9L1.8 82.3L1.1 79.3L0.6 75.8L0.3 71.5L0.1 65.7L0.0 50.0L0.1 34.3L0.3 28.5L0.6 24.2L1.1 20.7L1.8 17.7L2.6 15.1L3.5 12.8L4.6 10.7L5.9 8.9L7.3 7.3L8.9 5.9L10.7 4.6L12.8 3.5L15.1 2.6L17.7 1.8L20.7 1.1L24.2 0.6L28.5 0.3L34.3 0.1L50.0 0.0L65.7 0.1L71.5 0.3L75.8 0.6L79.3 1.1L82.3 1.8L84.9 2.6L87.2 3.5L89.3 4.6L91.1 5.9L92.7 7.3L94.1 8.9L95.4 10.7L96.5 12.8L97.4 15.1L98.2 17.7L98.9 20.7L99.4 24.2L99.7 28.5L99.9 34.3Z' fill='%23000'/%3E%3C/svg%3E");
+  --sk-shadow: drop-shadow(0 2px 4px rgba(17, 24, 39, 0.08));
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 136px;
+  overflow: hidden;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+[data-theme="dark"] .skills-container.sk-wrapper {
+  --sk-shadow: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.16));
+}
+
+.sk-marquee-viewport {
+  flex: 1;
+  min-width: 0;
+  margin-left: -14px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    #000 0%,
+    #000 calc(100% - 64px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    #000 0%,
+    #000 calc(100% - 64px),
+    transparent 100%
+  );
+}
+
+.sk-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: sk-marquee 80s linear infinite;
+  will-change: transform;
+}
+
+@keyframes sk-marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.sk-set {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 24px 0 0;
+  margin: 0;
+  list-style: none;
+  flex-shrink: 0;
+}
+
+.sk-item {
+  width: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+/* Outer shell carries the drop shadow so it follows the exact squircle contour */
+.sk-icon-shell {
+  width: 60px;
+  height: 60px;
+  filter: var(--sk-shadow);
+}
+
+/* Full-bleed square background layer masked to continuous curvature */
+.sk-icon {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: var(--tile-bg);
+  color: var(--tile-fg);
+  -webkit-mask-image: var(--sk-squircle-mask);
+  mask-image: var(--sk-squircle-mask);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  box-sizing: border-box;
+}
+
+/* Centered foreground glyph layer within the icon safe zone (~57%) */
+.sk-glyph {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  transform-origin: center center;
+}
+
+.sk-glyph.has-depth {
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+}
+
+.sk-glyph.is-fullbleed {
+  width: 100%;
+  height: 100%;
+}
+
+.sk-glyph svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 639px) {
+  .skills-container.sk-wrapper {
+    height: 128px;
+  }
+
+  .sk-set {
+    gap: 18px;
+    padding-right: 18px;
+  }
+
+  .sk-item,
+  .sk-icon-shell {
+    width: 54px;
+    height: 54px;
+  }
+
+  .sk-glyph {
+    width: 30px;
+    height: 30px;
+  }
+
+  .sk-glyph.is-fullbleed {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-marquee-track {
+    animation: none;
+  }
+}

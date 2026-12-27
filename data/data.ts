@@ -3,8 +3,8 @@ import type { PortfolioData, Project } from "./types";
 export const projects: Project[] = [
   {
     title: "Parchi",
-    cardColor: "#efc72e",
-    cardTextColor: "#15202b",
+    cardColor: "#ffd84d",
+    cardTextColor: "#2b1800",
     descr: "A Personal Finance App to Track Your Spends",
     longDescr:
       "End-to-end personal finance app designed in Figma and built with Flutter. Architected around clean state management and fluid animations, iterated continuously based on user feedback.",
@@ -15,8 +15,8 @@ export const projects: Project[] = [
   },
   {
     title: "Notify",
-    cardColor: "#c9ddf5",
-    cardTextColor: "#15202b",
+    cardColor: "#4aa3ff",
+    cardTextColor: "#ffffff",
     giturl: "https://github.com/mstech66/notify-android",
     descr: "Digital Noticeboard in palm of your hands",
     longDescr:
@@ -27,8 +27,8 @@ export const projects: Project[] = [
   },
   {
     title: "Breathe",
-    cardColor: "#cce8df",
-    cardTextColor: "#15202b",
+    cardColor: "#36d7b7",
+    cardTextColor: "#052e2a",
     giturl: "https://github.com/mstech66/breathe",
     url: "https://apps.microsoft.com/detail/9P9LLQVRHLDJ?hl=en-us&gl=IN&ocid=pdpshare",
     descr: "Simple Breathing Reminders App",
@@ -40,8 +40,8 @@ export const projects: Project[] = [
   },
   {
     title: "Restro App",
-    cardColor: "#f3d0c3",
-    cardTextColor: "#15202b",
+    cardColor: "#ff7e5f",
+    cardTextColor: "#ffffff",
     url: "https://restro-form.vercel.app/",
     descr: "Lunch ordering website for St. Joseph's",
     longDescr:
@@ -52,8 +52,8 @@ export const projects: Project[] = [
   },
   {
     title: "mori.",
-    cardColor: "#14221c",
-    cardTextColor: "#e2f4ef",
+    cardColor: "#34d399",
+    cardTextColor: "#05291d",
     giturl: "https://github.com/mstech66/todo",
     descr: "A home for your thoughts",
     longDescr:

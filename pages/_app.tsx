@@ -8,6 +8,7 @@ import "@fortawesome/fontawesome-svg-core/styles.css";
 import { initAnalytics, logAnalyticsEvent } from "@/lib/firebase";
 import "../styles/fonts.css";
 import "../styles/globals.css";
+import "../styles/skills.css";
 import "../styles/projects.css";
 import "../styles/downloads.css";
 import "../styles/terminal.css";

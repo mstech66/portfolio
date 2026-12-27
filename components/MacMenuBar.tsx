@@ -1,19 +1,93 @@
 import React, { useState, useEffect, useRef } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   FaApple,
   FaWifi,
   FaSearch,
-  FaSun,
-  FaMoon,
+  FaGithub,
+  FaLinkedinIn,
+  FaEnvelope,
 } from "react-icons/fa";
 import { BsSliders } from "react-icons/bs";
+import {
+  ArrowUp,
+  ArrowUpRight,
+  Code2,
+  FileText,
+  Folder,
+  Layers,
+  RotateCw,
+  Terminal,
+} from "lucide-react";
+import { portfolio } from "@/data/data";
 
 const AppleIcon = FaApple as React.ElementType;
 const WifiIcon = FaWifi as React.ElementType;
 const SearchIcon = FaSearch as React.ElementType;
-const SunIcon = FaSun as React.ElementType;
-const MoonIcon = FaMoon as React.ElementType;
+const GithubIcon = FaGithub as React.ElementType;
+const LinkedinIcon = FaLinkedinIn as React.ElementType;
+const EnvelopeIcon = FaEnvelope as React.ElementType;
 const SlidersIcon = BsSliders as React.ElementType;
+
+/** SF Symbols–style sun.min.fill / sun.max.fill */
+function SfSunIcon({ size = 14, max = false }: { size?: number; max?: boolean }) {
+  const r = max ? 4.2 : 3.8;
+  const y1 = max ? 2.2 : 3.4;
+  const y2 = max ? 5.2 : 5.8;
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      className="cc-slider-icon"
+      style={{ display: "block" }}
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r={r} fill="currentColor" />
+      {Array.from({ length: 8 }).map((_, i) => (
+        <line
+          key={i}
+          x1="12"
+          y1={y1}
+          x2="12"
+          y2={y2}
+          stroke="currentColor"
+          strokeWidth={max ? 2.2 : 2}
+          strokeLinecap="round"
+          transform={`rotate(${i * 45} 12 12)`}
+        />
+      ))}
+    </svg>
+  );
+}
+
+/** SF Symbols–style circle.lefthalf.filled / circle.righthalf.filled (macOS Appearance) */
+function SfAppearanceIcon({
+  size = 16,
+  isDark = true,
+}: {
+  size?: number;
+  isDark?: boolean;
+}) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      style={{
+        display: "block",
+        transform: `rotate(${isDark ? 0 : 180}deg)`,
+        transition: "transform 420ms cubic-bezier(0.22, 1, 0.36, 1)",
+      }}
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2" />
+      <path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" />
+    </svg>
+  );
+}
 
 interface MacMenuBarProps {
   isDarkMode: boolean;
@@ -24,12 +98,16 @@ export default function MacMenuBar({
   isDarkMode,
   onToggleDarkMode,
 }: MacMenuBarProps) {
+  const [currentDate, setCurrentDate] = useState("");
   const [currentTime, setCurrentTime] = useState("");
   const [appleMenuOpen, setAppleMenuOpen] = useState(false);
   const [controlCenterOpen, setControlCenterOpen] = useState(false);
+  const [brightness, setBrightness] = useState(100);
+  const prefersReducedMotion = useReducedMotion();
 
   const appleMenuRef = useRef<HTMLDivElement>(null);
   const controlCenterRef = useRef<HTMLDivElement>(null);
+  const ccPanelRef = useRef<HTMLDivElement>(null);
 
   // Update live clock every second
   useEffect(() => {
@@ -43,7 +121,8 @@ export default function MacMenuBar({
         minute: "2-digit",
         hour12: true,
       });
-      setCurrentTime(`${dayStr} ${monthStr} ${dateNum}  ${timeStr}`);
+      setCurrentDate(`${dayStr} ${monthStr} ${dateNum}`);
+      setCurrentTime(timeStr);
     };
 
     updateTime();
@@ -63,7 +142,8 @@ export default function MacMenuBar({
       }
       if (
         controlCenterRef.current &&
-        !controlCenterRef.current.contains(target)
+        !controlCenterRef.current.contains(target) &&
+        (!ccPanelRef.current || !ccPanelRef.current.contains(target))
       ) {
         setControlCenterOpen(false);
       }
@@ -85,62 +165,53 @@ export default function MacMenuBar({
   };
 
   return (
-    <header
-      className="mac-menubar fixed top-0 left-0 right-0 w-full h-[28px] select-none z-[100] flex items-center justify-between px-3 text-[13px] font-medium tracking-tight transition-colors duration-200"
-      style={{
-        backgroundColor: isDarkMode
-          ? "rgba(30, 32, 38, 0.78)"
-          : "rgba(246, 246, 248, 0.82)",
-        backdropFilter: "blur(20px) saturate(180%)",
-        WebkitBackdropFilter: "blur(20px) saturate(180%)",
-        borderBottom: isDarkMode
-          ? "1px solid rgba(255, 255, 255, 0.08)"
-          : "1px solid rgba(0, 0, 0, 0.08)",
-        color: isDarkMode ? "#f2f2f5" : "#1d1d1f",
-        boxShadow: "0 1px 3px rgba(0, 0, 0, 0.05)",
-      }}
-    >
+    <>
+      <header
+        className="mac-menubar fixed top-0 left-0 right-0 w-full h-[28px] select-none z-[100] flex items-center justify-between px-3.5 text-[12.5px] font-medium"
+      >
       {/* Left Menu Section */}
-      <div className="flex items-center gap-1">
+      <div className="flex items-center gap-1.5">
         {/* Apple Icon with Dropdown */}
-        <div className="relative" ref={appleMenuRef}>
+        <div className="relative flex items-center" ref={appleMenuRef}>
           <button
             type="button"
-            className={`flex items-center justify-center px-2 py-0.5 rounded-[4px] transition-colors ${appleMenuOpen
-              ? isDarkMode
-                ? "bg-white/20"
-                : "bg-black/10"
-              : isDarkMode
-                ? "hover:bg-white/10"
-                : "hover:bg-black/5"
-              }`}
+            className="mac-menu-item mac-menu-item--icon"
+            style={{
+              backgroundColor: appleMenuOpen
+                ? isDarkMode
+                  ? "rgba(255, 255, 255, 0.16)"
+                  : "rgba(0, 0, 0, 0.09)"
+                : undefined,
+            }}
             onClick={() => {
               setAppleMenuOpen((prev) => !prev);
               setControlCenterOpen(false);
             }}
             title="Apple Menu"
           >
-            <AppleIcon size={15} />
+            <AppleIcon size={14} style={{ display: "block", transform: "translateY(-1px)" }} />
           </button>
 
           {appleMenuOpen && (
             <div
-              className="fixed left-2 sm:absolute sm:left-0 top-[32px] sm:top-[26px] min-w-[220px] max-w-[calc(100vw-16px)] rounded-lg p-1.5 shadow-2xl animate-in fade-in zoom-in-95 duration-100 z-50"
+              className="fixed left-2 sm:absolute sm:left-0 top-[34px] sm:top-[28px] min-w-[228px] max-w-[calc(100vw-16px)] rounded-xl p-1.5 animate-in fade-in zoom-in-95 duration-100 z-50"
               style={{
                 backgroundColor: isDarkMode
-                  ? "rgba(34, 36, 42, 0.92)"
-                  : "rgba(255, 255, 255, 0.92)",
-                backdropFilter: "blur(30px) saturate(200%)",
-                WebkitBackdropFilter: "blur(30px) saturate(200%)",
+                  ? "rgba(32, 34, 40, 0.88)"
+                  : "rgba(255, 255, 255, 0.88)",
+                backdropFilter: "blur(32px) saturate(190%)",
+                WebkitBackdropFilter: "blur(32px) saturate(190%)",
                 border: isDarkMode
                   ? "1px solid rgba(255, 255, 255, 0.12)"
-                  : "1px solid rgba(0, 0, 0, 0.1)",
-                boxShadow: "0 16px 40px rgba(0, 0, 0, 0.35)",
+                  : "1px solid rgba(17, 24, 39, 0.1)",
+                boxShadow: isDarkMode
+                  ? "0 14px 36px rgba(0, 0, 0, 0.45)"
+                  : "0 12px 32px rgba(17, 24, 39, 0.12)",
               }}
             >
               <button
                 type="button"
-                className="w-full text-left px-2.5 py-1 rounded-[5px] flex items-center justify-between text-[13px] hover:bg-[#0062e3] hover:text-white transition-colors"
+                className="w-full text-left px-2.5 py-1.5 rounded-[7px] flex items-center justify-between text-[13px] hover:bg-[#0062e3] hover:text-white transition-colors"
                 onClick={() => {
                   setAppleMenuOpen(false);
                   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -149,16 +220,16 @@ export default function MacMenuBar({
                 <span>About Manthan Mevada</span>
               </button>
               <div
-                className="my-1 h-[1px]"
+                className="my-1 mx-2 h-[1px]"
                 style={{
                   backgroundColor: isDarkMode
                     ? "rgba(255, 255, 255, 0.1)"
-                    : "rgba(0, 0, 0, 0.08)",
+                    : "rgba(17, 24, 39, 0.08)",
                 }}
               />
               <button
                 type="button"
-                className="w-full text-left px-2.5 py-1 rounded-[5px] flex items-center justify-between text-[13px] hover:bg-[#0062e3] hover:text-white transition-colors"
+                className="w-full text-left px-2.5 py-1.5 rounded-[7px] flex items-center justify-between text-[13px] hover:bg-[#0062e3] hover:text-white transition-colors"
                 onClick={() => {
                   onToggleDarkMode();
                   setAppleMenuOpen(false);
@@ -168,7 +239,7 @@ export default function MacMenuBar({
               </button>
               <button
                 type="button"
-                className="w-full text-left px-2.5 py-1 rounded-[5px] flex items-center justify-between text-[13px] hover:bg-[#0062e3] hover:text-white transition-colors"
+                className="w-full text-left px-2.5 py-1.5 rounded-[7px] flex items-center justify-between text-[13px] hover:bg-[#0062e3] hover:text-white transition-colors"
                 onClick={() => {
                   scrollTo(".skills-container");
                   setAppleMenuOpen(false);
@@ -178,7 +249,7 @@ export default function MacMenuBar({
               </button>
               <button
                 type="button"
-                className="w-full text-left px-2.5 py-1 rounded-[5px] flex items-center justify-between text-[13px] hover:bg-[#0062e3] hover:text-white transition-colors"
+                className="w-full text-left px-2.5 py-1.5 rounded-[7px] flex items-center justify-between text-[13px] hover:bg-[#0062e3] hover:text-white transition-colors"
                 onClick={() => {
                   scrollTo(".projects-wrapper");
                   setAppleMenuOpen(false);
@@ -187,44 +258,44 @@ export default function MacMenuBar({
                 <span>Featured Projects</span>
               </button>
               <div
-                className="my-1 h-[1px]"
+                className="my-1 mx-2 h-[1px]"
                 style={{
                   backgroundColor: isDarkMode
                     ? "rgba(255, 255, 255, 0.1)"
-                    : "rgba(0, 0, 0, 0.08)",
+                    : "rgba(17, 24, 39, 0.08)",
                 }}
               />
               <a
                 href="https://github.com/mstech66"
                 target="_blank"
                 rel="noreferrer"
-                className="w-full text-left px-2.5 py-1 rounded-[5px] flex items-center justify-between text-[13px] hover:bg-[#0062e3] hover:text-white transition-colors"
+                className="w-full text-left px-2.5 py-1.5 rounded-[7px] flex items-center justify-between text-[13px] hover:bg-[#0062e3] hover:text-white transition-colors"
                 onClick={() => setAppleMenuOpen(false)}
               >
                 <span>GitHub Profile</span>
-                <span className="text-[11px] opacity-60">↗</span>
+                <ArrowUpRight size={13} strokeWidth={2.1} className="opacity-55 shrink-0" aria-hidden="true" />
               </a>
               <a
                 href="https://linkedin.com/in/manthanmevada"
                 target="_blank"
                 rel="noreferrer"
-                className="w-full text-left px-2.5 py-1 rounded-[5px] flex items-center justify-between text-[13px] hover:bg-[#0062e3] hover:text-white transition-colors"
+                className="w-full text-left px-2.5 py-1.5 rounded-[7px] flex items-center justify-between text-[13px] hover:bg-[#0062e3] hover:text-white transition-colors"
                 onClick={() => setAppleMenuOpen(false)}
               >
                 <span>LinkedIn Profile</span>
-                <span className="text-[11px] opacity-60">↗</span>
+                <ArrowUpRight size={13} strokeWidth={2.1} className="opacity-55 shrink-0" aria-hidden="true" />
               </a>
               <div
-                className="my-1 h-[1px]"
+                className="my-1 mx-2 h-[1px]"
                 style={{
                   backgroundColor: isDarkMode
                     ? "rgba(255, 255, 255, 0.1)"
-                    : "rgba(0, 0, 0, 0.08)",
+                    : "rgba(17, 24, 39, 0.08)",
                 }}
               />
               <button
                 type="button"
-                className="w-full text-left px-2.5 py-1 rounded-[5px] flex items-center justify-between text-[13px] hover:bg-[#0062e3] hover:text-white transition-colors"
+                className="w-full text-left px-2.5 py-1.5 rounded-[7px] flex items-center justify-between text-[13px] hover:bg-[#0062e3] hover:text-white transition-colors"
                 onClick={() => {
                   window.location.reload();
                 }}
@@ -236,7 +307,7 @@ export default function MacMenuBar({
         </div>
 
         {/* App Title (Bold) */}
-        <span className="font-bold px-2 py-0.5 rounded-[4px] cursor-default">
+        <span className="inline-flex items-center h-[22px] font-bold px-2 pt-[2px] leading-none cursor-default">
           Portfolio
         </span>
 
@@ -280,233 +351,363 @@ export default function MacMenuBar({
         </div>
       </div>
 
-      {/* Right Status / Control Center Section */}
-      <div className="flex items-center gap-1.5">
-        {/* Developer Badge */}
-        <span className="mac-user-badge text-[12px] opacity-75 font-normal mr-1">
-          Manthan Mevada
-        </span>
+      {/* Right Status / Control Center Section (matching macOS order) */}
+      <div className="flex items-center gap-2.5">
+        {/* Theme Toggle Button */}
+        <button
+          type="button"
+          onClick={onToggleDarkMode}
+          className="mac-menu-item mac-menu-item--icon"
+          title={`Switch to ${isDarkMode ? "Light" : "Dark"} Mode`}
+          aria-label={`Switch to ${isDarkMode ? "Light" : "Dark"} Mode`}
+        >
+          <SfAppearanceIcon size={13} isDark={isDarkMode} />
+        </button>
 
         <div className="mac-status-extra">
-          {/* Battery Section (Pixel-perfect macOS battery) */}
+          {/* Battery Section (macOS pill battery, no %) */}
           <div
-            className="flex items-center gap-1.5 px-1 py-0.5 rounded-[4px] cursor-default leading-none"
+            className="inline-flex items-center h-[22px] px-1 cursor-default leading-none"
             title="Battery: 100% (Power Adapter Connected)"
           >
             <svg
-              width="20"
-              height="10"
+              width="22"
+              height="11"
               viewBox="0 0 22 11"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
               className="flex-shrink-0"
               style={{ display: "block" }}
             >
-              {/* Outer battery casing */}
               <rect
                 x="0.75"
                 y="0.75"
                 width="18"
                 height="9.5"
-                rx="2.5"
+                rx="2.6"
                 stroke="currentColor"
                 strokeWidth="1.2"
                 opacity="0.85"
               />
-              {/* Terminal knob */}
               <path
                 d="M20 3.8C20.6 3.8 21 4.2 21 4.8V6.2C21 6.8 20.6 7.2 20 7.2V3.8Z"
                 fill="currentColor"
                 opacity="0.85"
               />
-              {/* Battery level fill */}
               <rect
                 x="2.5"
                 y="2.5"
                 width="14.5"
                 height="6"
-                rx="1.2"
+                rx="1.3"
                 fill="currentColor"
               />
             </svg>
-            <span
-              className="text-[11px] font-medium leading-none tracking-tight select-none"
-              style={{
-                fontFamily:
-                  "-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif",
-                display: "inline-block",
-                verticalAlign: "middle",
-              }}
-            >
-              100%
-            </span>
           </div>
 
           {/* Wi-Fi Icon */}
           <div
-            className="flex items-center px-1.5 py-0.5 rounded-[4px] cursor-default"
+            className="inline-flex items-center h-[22px] px-1 cursor-default leading-none"
             title="Wi-Fi: Connected"
           >
-            <WifiIcon size={13} />
+            <WifiIcon size={14} style={{ display: "block" }} />
           </div>
 
           {/* Spotlight Search Icon */}
-          <div
-            className="flex items-center px-1.5 py-0.5 rounded-[4px] cursor-pointer"
-            title="Spotlight Search"
-            onClick={() => scrollTo(".projects-wrapper")}
-          >
-            <SearchIcon size={11} />
-          </div>
-        </div>
-
-        {/* Theme Toggle Button (macOS style status icon) */}
-        <button
-          type="button"
-          onClick={onToggleDarkMode}
-          className="mac-menu-item flex items-center"
-          title={`Switch to ${isDarkMode ? "Light" : "Dark"} Mode`}
-        >
-          {isDarkMode ? (
-            <SunIcon size={13} className="text-amber-400" />
-          ) : (
-            <MoonIcon size={13} className="text-indigo-600" />
-          )}
-        </button>
-
-        {/* Control Center Toggle */}
-        <div className="relative" ref={controlCenterRef}>
           <button
             type="button"
-            className={`flex items-center px-1.5 py-0.5 rounded-[4px] transition-colors ${controlCenterOpen
-              ? isDarkMode
-                ? "bg-white/20"
-                : "bg-black/10"
-              : isDarkMode
-                ? "hover:bg-white/10"
-                : "hover:bg-black/5"
-              }`}
+            className="mac-menu-item mac-menu-item--icon"
+            title="Spotlight Search"
+            aria-label="Jump to Projects"
+            onClick={() => scrollTo(".projects-wrapper")}
+          >
+            <SearchIcon size={12} style={{ display: "block" }} />
+          </button>
+        </div>
+
+        {/* Control Center Toggle */}
+        <div className="relative flex items-center" ref={controlCenterRef}>
+          <button
+            type="button"
+            className="mac-menu-item mac-menu-item--icon"
+            style={
+              controlCenterOpen
+                ? {
+                    backgroundColor: isDarkMode
+                      ? "rgba(255, 255, 255, 0.18)"
+                      : "rgba(17, 24, 39, 0.1)",
+                  }
+                : undefined
+            }
             onClick={() => {
               setControlCenterOpen((prev) => !prev);
               setAppleMenuOpen(false);
             }}
             title="Control Center"
           >
-            <SlidersIcon size={13} />
+            <SlidersIcon size={13} style={{ display: "block" }} />
           </button>
-
-          {controlCenterOpen && (
-            <div
-              className="fixed right-2 sm:right-3 top-[32px] w-[280px] max-w-[calc(100vw-16px)] rounded-2xl p-3 shadow-2xl animate-in fade-in zoom-in-95 duration-100 z-50 flex flex-col gap-2.5"
-              style={{
-                backgroundColor: isDarkMode
-                  ? "rgba(34, 36, 42, 0.94)"
-                  : "rgba(255, 255, 255, 0.94)",
-                backdropFilter: "blur(30px) saturate(200%)",
-                WebkitBackdropFilter: "blur(30px) saturate(200%)",
-                border: isDarkMode
-                  ? "1px solid rgba(255, 255, 255, 0.12)"
-                  : "1px solid rgba(0, 0, 0, 0.1)",
-                boxShadow: "0 16px 40px rgba(0, 0, 0, 0.35)",
-              }}
-            >
-              <div className="flex items-center justify-between pb-1 border-b border-black/10 dark:border-white/10">
-                <span className="font-semibold text-[13px]">Control Center</span>
-              </div>
-
-              {/* Theme Switcher Tile */}
-              <div
-                onClick={onToggleDarkMode}
-                className="flex items-center justify-between p-2.5 rounded-xl cursor-pointer transition-all hover:scale-[1.01]"
-                style={{
-                  backgroundColor: isDarkMode
-                    ? "rgba(255, 255, 255, 0.08)"
-                    : "rgba(0, 0, 0, 0.05)",
-                }}
-              >
-                <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-full flex items-center justify-center bg-blue-500 text-white">
-                    {isDarkMode ? <MoonIcon size={14} /> : <SunIcon size={14} />}
-                  </div>
-                  <div className="flex flex-col">
-                    <span className="text-[12px] font-semibold">Theme Mode</span>
-                    <span className="text-[11px] opacity-70">
-                      {isDarkMode ? "Dark Theme" : "Light Theme"}
-                    </span>
-                  </div>
-                </div>
-                <span className="text-[11px] font-medium text-blue-500">
-                  {isDarkMode ? "Dark" : "Light"}
-                </span>
-              </div>
-
-              {/* Quick Links Tile */}
-              <div
-                className="p-2.5 rounded-xl flex flex-col gap-1.5"
-                style={{
-                  backgroundColor: isDarkMode
-                    ? "rgba(255, 255, 255, 0.08)"
-                    : "rgba(0, 0, 0, 0.05)",
-                }}
-              >
-                <span className="text-[11px] font-semibold opacity-70">
-                  Quick Navigation
-                </span>
-                <div className="grid grid-cols-2 gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      scrollTo(".skills-container");
-                      setControlCenterOpen(false);
-                    }}
-                    className="px-2 py-1.5 text-[11px] rounded-lg bg-black/5 dark:bg-white/10 hover:bg-[#0062e3] hover:text-white transition-colors text-center"
-                  >
-                    Skills
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      scrollTo(".projects-wrapper");
-                      setControlCenterOpen(false);
-                    }}
-                    className="px-2 py-1.5 text-[11px] rounded-lg bg-black/5 dark:bg-white/10 hover:bg-[#0062e3] hover:text-white transition-colors text-center"
-                  >
-                    Projects
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      scrollTo(".downloads");
-                      setControlCenterOpen(false);
-                    }}
-                    className="px-2 py-1.5 text-[11px] rounded-lg bg-black/5 dark:bg-white/10 hover:bg-[#0062e3] hover:text-white transition-colors text-center"
-                  >
-                    Downloads
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      scrollTo("footer");
-                      setControlCenterOpen(false);
-                    }}
-                    className="px-2 py-1.5 text-[11px] rounded-lg bg-black/5 dark:bg-white/10 hover:bg-[#0062e3] hover:text-white transition-colors text-center"
-                  >
-                    Contact
-                  </button>
-                </div>
-              </div>
-            </div>
-          )}
         </div>
 
         {/* Live Clock Display */}
         <span
-          className="text-[12px] font-medium tracking-tight px-1 py-0.5 rounded-[4px] hover:bg-black/5 dark:hover:bg-white/10 cursor-default whitespace-nowrap"
+          className="mac-menu-item inline-flex items-center gap-2 text-[12px] font-medium px-1.5 cursor-default whitespace-nowrap"
+          style={{ letterSpacing: "0.005em", fontVariantNumeric: "tabular-nums" }}
           title="Current System Time"
         >
-          {currentTime || "Sat Sep 19  1:45 PM"}
+          <span>{currentDate || "Sun Dec 27"}</span>
+          <span>{currentTime || "10:52 AM"}</span>
         </span>
       </div>
     </header>
+
+      {/* Rendered outside <header> so backdrop-filter blurs the page directly */}
+      <AnimatePresence>
+        {controlCenterOpen && (
+          <motion.div
+            key="control-center-panel"
+            ref={ccPanelRef}
+            className={`cc-panel${isDarkMode ? " is-dark" : ""}`}
+            role="dialog"
+            aria-label="Control Center"
+            style={{ transformOrigin: "center center" }}
+            initial={
+              prefersReducedMotion
+                ? { opacity: 0 }
+                : { opacity: 0, scale: 0.94 }
+            }
+            animate={
+              prefersReducedMotion
+                ? { opacity: 1 }
+                : { opacity: 1, scale: 1 }
+            }
+            exit={
+              prefersReducedMotion
+                ? { opacity: 0 }
+                : { opacity: 0, scale: 0.96 }
+            }
+            transition={{
+              duration: prefersReducedMotion ? 0.1 : 0.22,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+          >
+          {/* Row 1: Connectivity + Profile card */}
+          <div className="cc-row-top">
+            <div className="cc-left-stack">
+              <div className="cc-glass cc-wifi-pill" title="Connected">
+                <span className="cc-icon-badge is-active" aria-hidden="true">
+                  <WifiIcon size={15} />
+                </span>
+                <div className="cc-pill-text">
+                  <strong>Wi-Fi</strong>
+                  <span>Connected</span>
+                </div>
+              </div>
+
+              <div className="cc-pair">
+                <a
+                  href={portfolio.links.github.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="cc-glass cc-circle cc-circle-active"
+                  title="GitHub"
+                  aria-label="GitHub"
+                  onClick={() => setControlCenterOpen(false)}
+                >
+                  <GithubIcon size={20} />
+                </a>
+                <a
+                  href={portfolio.links.linkedin.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="cc-glass cc-circle cc-circle-active"
+                  title="LinkedIn"
+                  aria-label="LinkedIn"
+                  onClick={() => setControlCenterOpen(false)}
+                >
+                  <LinkedinIcon size={20} />
+                </a>
+              </div>
+            </div>
+
+            {/* Profile / Quick Actions card (Music-tile layout) */}
+            <div className="cc-glass cc-profile-card">
+              <img
+                src="/assets/previews/app_mori.png"
+                alt=""
+                className="cc-profile-art"
+                draggable={false}
+              />
+              <div className="cc-profile-meta">
+                <strong>Manthan</strong>
+                <span>Software Engineer</span>
+              </div>
+              <div className="cc-profile-actions">
+                <a
+                  href={portfolio.links.email.href}
+                  className="cc-mini-btn"
+                  title="Email"
+                  aria-label="Email Manthan"
+                  onClick={() => setControlCenterOpen(false)}
+                >
+                  <EnvelopeIcon size={14} />
+                </a>
+                <a
+                  href={portfolio.resumeUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="cc-mini-btn"
+                  title="Resume"
+                  aria-label="Open Resume"
+                  onClick={() => setControlCenterOpen(false)}
+                >
+                  <FileText size={16} strokeWidth={2.2} />
+                </a>
+                <a
+                  href={portfolio.links.x.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="cc-mini-btn"
+                  title="X / Twitter"
+                  aria-label="X / Twitter"
+                  onClick={() => setControlCenterOpen(false)}
+                >
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Row 2: Appearance toggle pill + Downloads & Skills circles */}
+          <div className="cc-row-mid">
+            <button
+              type="button"
+              className={`cc-glass cc-focus-pill${isDarkMode ? " is-on" : ""}`}
+              onClick={onToggleDarkMode}
+            >
+              <span className="cc-focus-icon" aria-hidden="true">
+                <SfAppearanceIcon size={22} isDark={isDarkMode} />
+              </span>
+              <div className="cc-pill-text">
+                <strong>Dark Mode</strong>
+                <span>{isDarkMode ? "On" : "Off"}</span>
+              </div>
+            </button>
+
+            <div className="cc-pair">
+              <button
+                type="button"
+                className="cc-glass cc-circle cc-circle-match"
+                title="Downloads"
+                aria-label="Go to Downloads"
+                onClick={() => {
+                  scrollTo(".downloads");
+                  setControlCenterOpen(false);
+                }}
+              >
+                <Folder size={20} strokeWidth={1.9} />
+              </button>
+              <button
+                type="button"
+                className="cc-glass cc-circle cc-circle-match"
+                title="Skills"
+                aria-label="Go to Skills"
+                onClick={() => {
+                  scrollTo(".skills-container");
+                  setControlCenterOpen(false);
+                }}
+              >
+                <Code2 size={20} strokeWidth={1.9} />
+              </button>
+            </div>
+          </div>
+
+          {/* Row 3: Interactive Display brightness slider */}
+          <div className="cc-glass cc-slider-card">
+            <span className="cc-slider-title">Display</span>
+            <div className="cc-slider-row">
+              <SfSunIcon size={13} />
+              <input
+                type="range"
+                min={35}
+                max={100}
+                value={brightness}
+                onChange={(e) => setBrightness(Number(e.target.value))}
+                className="cc-range"
+                style={{ "--cc-val": `${((brightness - 35) / 65) * 100}%` } as React.CSSProperties}
+                aria-label="Display brightness"
+              />
+              <SfSunIcon size={18} max />
+            </div>
+          </div>
+
+          {/* Row 4: Quick action circles */}
+          <div className="cc-row-bottom">
+            <button
+              type="button"
+              className="cc-glass cc-circle cc-circle-sm"
+              title="Projects"
+              aria-label="Go to Projects"
+              onClick={() => {
+                scrollTo(".projects-wrapper");
+                setControlCenterOpen(false);
+              }}
+            >
+              <Layers size={20} strokeWidth={1.9} />
+            </button>
+            <button
+              type="button"
+              className="cc-glass cc-circle cc-circle-sm"
+              title="Terminal"
+              aria-label="Go to Terminal"
+              onClick={() => {
+                scrollTo("footer");
+                setControlCenterOpen(false);
+              }}
+            >
+              <Terminal size={20} strokeWidth={1.9} />
+            </button>
+            <button
+              type="button"
+              className="cc-glass cc-circle cc-circle-sm"
+              title="Reload page"
+              aria-label="Reload page"
+              onClick={() => window.location.reload()}
+            >
+              <RotateCw size={20} strokeWidth={1.9} />
+            </button>
+            <button
+              type="button"
+              className="cc-glass cc-circle cc-circle-sm"
+              title="Back to top"
+              aria-label="Scroll to top"
+              onClick={() => {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+                setControlCenterOpen(false);
+              }}
+            >
+              <ArrowUp size={20} strokeWidth={2.1} />
+            </button>
+          </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Screen brightness dimmer overlay controlled by Display slider */}
+      {brightness < 100 && (
+        <div
+          aria-hidden="true"
+          style={{
+            position: "fixed",
+            inset: 0,
+            background: `rgba(0, 0, 0, ${((100 - brightness) / 65) * 0.52})`,
+            pointerEvents: "none",
+            zIndex: 9999,
+          }}
+        />
+      )}
+    </>
   );
 }

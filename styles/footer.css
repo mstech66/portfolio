@@ -197,8 +197,12 @@ triggering layout on anything else, so the icons never reflow. */
   height: 38px;
   align-self: center;
   margin: 0 2px;
-  background: rgba(255, 255, 255, 0.55);
+  background: rgba(17, 24, 39, 0.22);
   transform: translate3d(var(--dock-tx), 0, 0);
+}
+
+[data-theme="dark"] .site-footer__dock-divider {
+  background: rgba(255, 255, 255, 0.45);
 }
 
 .site-footer__dock-socials {
@@ -217,9 +221,10 @@ triggering layout on anything else, so the icons never reflow. */
   }
 
   .site-footer__titlebar {
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: minmax(40px, 1fr) minmax(0, auto) minmax(40px, 1fr);
+    column-gap: 8px;
     min-height: 42px;
-    padding: 0 18px;
+    padding: 0 16px;
     font-size: 10px;
   }
 
