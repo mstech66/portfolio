@@ -54,7 +54,7 @@ export default function Downloadables() {
           contents={
             <>
               <img className="dl-peek-icon dl-peek-left" src="/assets/previews/app_stickermaker.png" alt="" />
-              <img className="dl-peek-icon dl-peek-right" src="/assets/previews/app_parchi.png" alt="" />
+              <img className="dl-peek-icon dl-peek-right" src="/assets/previews/app_parchi.png?v=3" alt="" />
             </>
           }
         />

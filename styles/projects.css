@@ -11,7 +11,7 @@
   --rm-dot: rgba(17, 24, 39, 0.2);
   --rm-dot-active: #111827;
   --rm-section-fg: #111827;
-  --rm-squircle-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M100.0 50.0L99.9 65.7L99.7 71.5L99.4 75.8L98.9 79.3L98.2 82.3L97.4 84.9L96.5 87.2L95.4 89.3L94.1 91.1L92.7 92.7L91.1 94.1L89.3 95.4L87.2 96.5L84.9 97.4L82.3 98.2L79.3 98.9L75.8 99.4L71.5 99.7L65.7 99.9L50.0 100.0L34.3 99.9L28.5 99.7L24.2 99.4L20.7 98.9L17.7 98.2L15.1 97.4L12.8 96.5L10.7 95.4L8.9 94.1L7.3 92.7L5.9 91.1L4.6 89.3L3.5 87.2L2.6 84.9L1.8 82.3L1.1 79.3L0.6 75.8L0.3 71.5L0.1 65.7L0.0 50.0L0.1 34.3L0.3 28.5L0.6 24.2L1.1 20.7L1.8 17.7L2.6 15.1L3.5 12.8L4.6 10.7L5.9 8.9L7.3 7.3L8.9 5.9L10.7 4.6L12.8 3.5L15.1 2.6L17.7 1.8L20.7 1.1L24.2 0.6L28.5 0.3L34.3 0.1L50.0 0.0L65.7 0.1L71.5 0.3L75.8 0.6L79.3 1.1L82.3 1.8L84.9 2.6L87.2 3.5L89.3 4.6L91.1 5.9L92.7 7.3L94.1 8.9L95.4 10.7L96.5 12.8L97.4 15.1L98.2 17.7L98.9 20.7L99.4 24.2L99.7 28.5L99.9 34.3Z' fill='%23000'/%3E%3C/svg%3E");
+  --rm-squircle-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M100.0 50.0L99.9 68.4L99.8 74.2L99.5 78.3L99.0 81.5L98.5 84.3L97.8 86.7L97.0 88.8L96.0 90.6L94.9 92.2L93.6 93.6L92.2 94.9L90.6 96.0L88.8 97.0L86.7 97.8L84.3 98.5L81.5 99.0L78.3 99.5L74.2 99.8L68.4 99.9L50.0 100.0L31.6 99.9L25.8 99.8L21.7 99.5L18.5 99.0L15.7 98.5L13.3 97.8L11.2 97.0L9.4 96.0L7.8 94.9L6.4 93.6L5.1 92.2L4.0 90.6L3.0 88.8L2.2 86.7L1.5 84.3L1.0 81.5L0.5 78.3L0.2 74.2L0.1 68.4L0.0 50.0L0.1 31.6L0.2 25.8L0.5 21.7L1.0 18.5L1.5 15.7L2.2 13.3L3.0 11.2L4.0 9.4L5.1 7.8L6.4 6.4L7.8 5.1L9.4 4.0L11.2 3.0L13.3 2.2L15.7 1.5L18.5 1.0L21.7 0.5L25.8 0.2L31.6 0.1L50.0 0.0L68.4 0.1L74.2 0.2L78.3 0.5L81.5 1.0L84.3 1.5L86.7 2.2L88.8 3.0L90.6 4.0L92.2 5.1L93.6 6.4L94.9 7.8L96.0 9.4L97.0 11.2L97.8 13.3L98.5 15.7L99.0 18.5L99.5 21.7L99.8 25.8L99.9 31.6Z' fill='%23000'/%3E%3C/svg%3E");
 
   position: relative;
   width: 100%;
@@ -94,15 +94,15 @@
 }
 
 .rm-card-parchi {
-  --rm-head-bg: linear-gradient(155deg, #ffe57a 0%, #ffca2c 100%);
-  --rm-head-fg: #2b1800;
-  --rm-head-muted: rgba(43, 24, 0, 0.72);
-  --rm-body-bg: #fffdf4;
-  --rm-foot-bg: #fdf7e2;
-  --rm-divider: rgba(180, 110, 0, 0.14);
-  --rm-card-border: rgba(245, 166, 0, 0.36);
-  --rm-shine-edge: rgba(245, 166, 0, 0.65);
-  --rm-mono-bg: rgba(43, 24, 0, 0.12);
+  --rm-head-bg: linear-gradient(155deg, #2b5e49 0%, #193c2e 100%);
+  --rm-head-fg: #f4f1e8;
+  --rm-head-muted: rgba(244, 241, 232, 0.78);
+  --rm-body-bg: #f4f7f5;
+  --rm-foot-bg: #e8f0eb;
+  --rm-divider: rgba(25, 60, 46, 0.14);
+  --rm-card-border: rgba(39, 87, 67, 0.3);
+  --rm-shine-edge: rgba(132, 162, 146, 0.65);
+  --rm-mono-bg: rgba(244, 241, 232, 0.18);
 }
 
 .rm-card-notify {
@@ -118,15 +118,15 @@
 }
 
 .rm-card-breathe {
-  --rm-head-bg: linear-gradient(155deg, #64ecd0 0%, #1bc7ae 100%);
-  --rm-head-fg: #042f2a;
-  --rm-head-muted: rgba(4, 47, 42, 0.72);
-  --rm-body-bg: #f2fcf9;
-  --rm-foot-bg: #e1f7f1;
-  --rm-divider: rgba(14, 165, 145, 0.14);
-  --rm-card-border: rgba(20, 184, 166, 0.34);
-  --rm-shine-edge: rgba(20, 184, 166, 0.62);
-  --rm-mono-bg: rgba(4, 47, 42, 0.12);
+  --rm-head-bg: linear-gradient(155deg, #8eeeff 0%, #22b8cf 100%);
+  --rm-head-fg: #052e3a;
+  --rm-head-muted: rgba(5, 46, 58, 0.72);
+  --rm-body-bg: #f1fbfd;
+  --rm-foot-bg: #e0f5fa;
+  --rm-divider: rgba(8, 145, 178, 0.14);
+  --rm-card-border: rgba(34, 184, 207, 0.34);
+  --rm-shine-edge: rgba(34, 184, 207, 0.62);
+  --rm-mono-bg: rgba(5, 46, 58, 0.12);
 }
 
 .rm-card-restro-app {
@@ -142,15 +142,15 @@
 }
 
 .rm-card-mori- {
-  --rm-head-bg: linear-gradient(155deg, #64e8b2 0%, #1fba82 100%);
-  --rm-head-fg: #052e1e;
-  --rm-head-muted: rgba(5, 46, 30, 0.72);
-  --rm-body-bg: #f2fcf6;
-  --rm-foot-bg: #e0f6ea;
-  --rm-divider: rgba(16, 163, 114, 0.14);
-  --rm-card-border: rgba(16, 185, 129, 0.34);
-  --rm-shine-edge: rgba(16, 185, 129, 0.62);
-  --rm-mono-bg: rgba(5, 46, 30, 0.12);
+  --rm-head-bg: linear-gradient(155deg, #b89cff 0%, #7c4dff 100%);
+  --rm-head-fg: #ffffff;
+  --rm-head-muted: rgba(255, 255, 255, 0.84);
+  --rm-body-bg: #f7f4ff;
+  --rm-foot-bg: #ede7ff;
+  --rm-divider: rgba(124, 77, 255, 0.14);
+  --rm-card-border: rgba(124, 77, 255, 0.32);
+  --rm-shine-edge: rgba(124, 77, 255, 0.62);
+  --rm-mono-bg: rgba(255, 255, 255, 0.22);
 }
 
 /* Dark theme bright header + deep tinted body */
@@ -163,15 +163,15 @@
 }
 
 [data-theme="dark"] .rm-card-parchi {
-  --rm-head-bg: linear-gradient(155deg, #ffd84d 0%, #ffb020 100%);
-  --rm-head-fg: #2b1800;
-  --rm-head-muted: rgba(43, 24, 0, 0.72);
-  --rm-body-bg: rgba(34, 28, 18, 0.94);
-  --rm-foot-bg: rgba(24, 20, 13, 0.96);
-  --rm-divider: rgba(255, 200, 56, 0.2);
-  --rm-card-border: rgba(255, 198, 56, 0.38);
-  --rm-shine-edge: rgba(255, 214, 77, 0.75);
-  --rm-mono-bg: rgba(43, 24, 0, 0.14);
+  --rm-head-bg: linear-gradient(155deg, #2d664f 0%, #183b2d 100%);
+  --rm-head-fg: #f4f1e8;
+  --rm-head-muted: rgba(212, 230, 220, 0.78);
+  --rm-body-bg: rgba(17, 29, 24, 0.94);
+  --rm-foot-bg: rgba(12, 21, 17, 0.96);
+  --rm-divider: rgba(132, 162, 146, 0.22);
+  --rm-card-border: rgba(110, 166, 140, 0.34);
+  --rm-shine-edge: rgba(132, 186, 158, 0.72);
+  --rm-mono-bg: rgba(244, 241, 232, 0.18);
 }
 
 [data-theme="dark"] .rm-card-notify {
@@ -187,15 +187,15 @@
 }
 
 [data-theme="dark"] .rm-card-breathe {
-  --rm-head-bg: linear-gradient(155deg, #36d7b7 0%, #0eb59e 100%);
-  --rm-head-fg: #052e2a;
-  --rm-head-muted: rgba(5, 46, 42, 0.72);
-  --rm-body-bg: rgba(15, 29, 29, 0.94);
-  --rm-foot-bg: rgba(11, 22, 22, 0.96);
-  --rm-divider: rgba(54, 215, 183, 0.22);
-  --rm-card-border: rgba(54, 215, 183, 0.36);
-  --rm-shine-edge: rgba(72, 228, 198, 0.72);
-  --rm-mono-bg: rgba(5, 46, 42, 0.14);
+  --rm-head-bg: linear-gradient(155deg, #67e8f9 0%, #0891b2 100%);
+  --rm-head-fg: #042c38;
+  --rm-head-muted: rgba(4, 44, 56, 0.72);
+  --rm-body-bg: rgba(14, 27, 32, 0.94);
+  --rm-foot-bg: rgba(10, 20, 25, 0.96);
+  --rm-divider: rgba(103, 232, 249, 0.22);
+  --rm-card-border: rgba(103, 232, 249, 0.36);
+  --rm-shine-edge: rgba(103, 232, 249, 0.72);
+  --rm-mono-bg: rgba(4, 44, 56, 0.14);
 }
 
 [data-theme="dark"] .rm-card-restro-app {
@@ -211,15 +211,15 @@
 }
 
 [data-theme="dark"] .rm-card-mori- {
-  --rm-head-bg: linear-gradient(155deg, #34d399 0%, #10a37f 100%);
-  --rm-head-fg: #05291d;
-  --rm-head-muted: rgba(5, 41, 29, 0.72);
-  --rm-body-bg: rgba(15, 28, 23, 0.94);
-  --rm-foot-bg: rgba(11, 21, 17, 0.96);
-  --rm-divider: rgba(52, 211, 153, 0.22);
-  --rm-card-border: rgba(52, 211, 153, 0.36);
-  --rm-shine-edge: rgba(74, 226, 170, 0.72);
-  --rm-mono-bg: rgba(5, 41, 29, 0.14);
+  --rm-head-bg: linear-gradient(155deg, #a78bfa 0%, #6d28d9 100%);
+  --rm-head-fg: #ffffff;
+  --rm-head-muted: rgba(255, 255, 255, 0.84);
+  --rm-body-bg: rgba(24, 19, 36, 0.94);
+  --rm-foot-bg: rgba(18, 14, 28, 0.96);
+  --rm-divider: rgba(167, 139, 250, 0.22);
+  --rm-card-border: rgba(167, 139, 250, 0.38);
+  --rm-shine-edge: rgba(196, 181, 253, 0.72);
+  --rm-mono-bg: rgba(255, 255, 255, 0.22);
 }
 
 /* ---------- Card Shell (Liquid Glass macOS Window) ---------- */

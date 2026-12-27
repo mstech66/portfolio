@@ -6,8 +6,8 @@ import { projects } from "../data/data";
 import type { Project } from "@/data/types";
 
 const PROJECT_ICONS: Record<string, string> = {
-  parchi: "/assets/previews/app_parchi.png",
-  notify: "/assets/previews/app_notify.png",
+  parchi: "/assets/previews/app_parchi.png?v=3",
+  notify: "/assets/previews/app_notify.png?v=3",
   breathe: "/assets/previews/app_breathe.png",
   "restro-app": "/assets/previews/app_restro.png?v=2",
   "mori-": "/assets/previews/app_mori.png",

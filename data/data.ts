@@ -3,8 +3,8 @@ import type { PortfolioData, Project } from "./types";
 export const projects: Project[] = [
   {
     title: "Parchi",
-    cardColor: "#ffd84d",
-    cardTextColor: "#2b1800",
+    cardColor: "#234c3c",
+    cardTextColor: "#f4f1e8",
     descr: "A Personal Finance App to Track Your Spends",
     longDescr:
       "End-to-end personal finance app designed in Figma and built with Flutter. Architected around clean state management and fluid animations, iterated continuously based on user feedback.",
@@ -27,8 +27,8 @@ export const projects: Project[] = [
   },
   {
     title: "Breathe",
-    cardColor: "#36d7b7",
-    cardTextColor: "#052e2a",
+    cardColor: "#67e8f9",
+    cardTextColor: "#042c38",
     giturl: "https://github.com/mstech66/breathe",
     url: "https://apps.microsoft.com/detail/9P9LLQVRHLDJ?hl=en-us&gl=IN&ocid=pdpshare",
     descr: "Simple Breathing Reminders App",
@@ -52,8 +52,8 @@ export const projects: Project[] = [
   },
   {
     title: "mori.",
-    cardColor: "#34d399",
-    cardTextColor: "#05291d",
+    cardColor: "#a78bfa",
+    cardTextColor: "#ffffff",
     giturl: "https://github.com/mstech66/todo",
     descr: "A home for your thoughts",
     longDescr:
