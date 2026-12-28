@@ -94,58 +94,46 @@ const skills: SkillItem[] = [
   { name: "Flutter", bg: "linear-gradient(180deg, #4ec4fb 0%, #045ea4 100%)", fg: "#ffffff", Icon: SiFlutter, scale: 0.94, offset: [-0.6, 0], depth: true },
 ];
 
-function SkillList({ hidden = false }: { hidden?: boolean }) {
-  return (
-    <ul className="sk-set" aria-hidden={hidden || undefined}>
-      {skills.map(({ name, bg, fg, Icon, scale = 1, offset = [0, 0], depth = false, fullBleed = false }) => {
-        const IconComp = Icon as React.ElementType;
-        const [ox, oy] = offset;
-        return (
-          <li key={name} className="sk-item" aria-label={name}>
-            <div className="sk-icon-shell" aria-hidden="true">
-              <div
-                className="sk-icon"
-                style={{ "--tile-bg": bg, "--tile-fg": fg } as React.CSSProperties}
-              >
-                <span
-                  className={`sk-glyph${depth ? " has-depth" : ""}${fullBleed ? " is-fullbleed" : ""}`}
-                  style={
-                    fullBleed
-                      ? undefined
-                      : { transform: `translate(${ox}px, ${oy}px) scale(${scale})` }
-                  }
-                >
-                  <IconComp />
-                </span>
-              </div>
-            </div>
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
-
 export default function SkillsContainer() {
   return (
     <section
-      className="skills-container sk-wrapper"
+      className="skills-container sk-wrapper bento-card sk-bento"
       id="skills"
-      aria-label="Skills"
+      aria-labelledby="skills-heading"
     >
-      {/* Authentic Red Jeans Cloth Tab */}
-      <div className="section-label jeans-red-tab" title="Skills">
-        <span className="section-title skills-title jeans-tab-text">Skills</span>
+      <div className="sk-bento__head">
+        <span id="skills-heading" className="bento-kicker">
+          Skills
+        </span>
       </div>
 
-      <div className="sk-marquee-viewport">
-        <div className="sk-marquee-track">
-          <SkillList />
-          <SkillList hidden />
-          <SkillList hidden />
-          <SkillList hidden />
-        </div>
-      </div>
+      <ul className="sk-grid">
+        {skills.map(({ name, bg, fg, Icon, scale = 1, offset = [0, 0], depth = false, fullBleed = false }) => {
+          const IconComp = Icon as React.ElementType;
+          const [ox, oy] = offset;
+          return (
+            <li key={name} className="sk-item" aria-label={name} title={name}>
+              <div className="sk-icon-shell" aria-hidden="true">
+                <div
+                  className="sk-icon"
+                  style={{ "--tile-bg": bg, "--tile-fg": fg } as React.CSSProperties}
+                >
+                  <span
+                    className={`sk-glyph${depth ? " has-depth" : ""}${fullBleed ? " is-fullbleed" : ""}`}
+                    style={
+                      fullBleed
+                        ? undefined
+                        : { transform: `translate(${ox}px, ${oy}px) scale(${scale})` }
+                    }
+                  >
+                    <IconComp />
+                  </span>
+                </div>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
     </section>
   );
 }

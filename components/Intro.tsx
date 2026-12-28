@@ -1,5 +1,4 @@
 import React, { useEffect, useState, useRef } from "react";
-import { TextFade } from "./core/TextFade";
 import MacMenuBar from "./MacMenuBar";
 
 interface StickerData {
@@ -169,22 +168,14 @@ export default function Intro() {
   };
 
   return (
-    <div className="main-content">
+    <>
       <MacMenuBar
         isDarkMode={isDarkMode}
         onToggleDarkMode={handleDarkToggle}
       />
-      <TextFade direction="up" delay={0.05}>
-        <h2 className="name">Hi, I'm Manthan!</h2>
-      </TextFade>
-      <TextFade direction="up" delay={0.18} className="intro-fade-desc">
-        <h3 className="description">
-          Software Engineer building products across Development, Testing, and AI
-        </h3>
-      </TextFade>
-
-      <div
-        className="mac-wrapper"
+      <section
+        className="mac-bento"
+        aria-label="MacBook hero"
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
       >
@@ -220,8 +211,8 @@ export default function Intro() {
             />
           ))}
         </div>
-      </div>
-    </div>
+      </section>
+    </>
   );
 }
 

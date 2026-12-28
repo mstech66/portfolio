@@ -18,6 +18,7 @@ export default function FolderTile({ folder, contents, onOpen }: FolderTileProps
       data-folder={folder.key}
       style={folderVars(folder)}
       onClick={onOpen}
+      aria-label={folder.name}
       aria-haspopup="dialog"
     >
       <span className="dl-folder-art" aria-hidden="true">
@@ -26,12 +27,11 @@ export default function FolderTile({ folder, contents, onOpen }: FolderTileProps
         </svg>
         <span className="dl-folder-contents">{contents}</span>
         <span className="dl-folder-front">
-          <FolderSymbol folder={folder.key} />
+          <span className="dl-folder-front-top">
+            <span className="dl-folder-in-name">{folder.name}</span>
+            <FolderSymbol folder={folder.key} />
+          </span>
         </span>
-      </span>
-      <span className="dl-folder-label">
-        <span className="dl-folder-name">{folder.name}</span>
-        <span className="dl-folder-desc">{folder.description}</span>
       </span>
     </button>
   );

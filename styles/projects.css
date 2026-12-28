@@ -15,9 +15,18 @@
 
   position: relative;
   width: 100%;
-  padding: 36px 0 36px;
-  overflow: hidden;
+  padding: 0;
+  overflow: visible;
   box-sizing: border-box;
+}
+
+.bento-projects__head {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0 0 12px 4px;
+  overflow: visible;
+  clip: auto;
 }
 
 @media (min-width: 640px) {
@@ -228,12 +237,12 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  border-radius: 18px;
+  border-radius: 20px;
   border: 1px solid var(--rm-card-border);
   backdrop-filter: blur(20px) saturate(160%);
   -webkit-backdrop-filter: blur(20px) saturate(160%);
   box-sizing: border-box;
-  transition: border-color 260ms ease;
+  transition: border-color 260ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .rm-card:focus-visible {
@@ -244,8 +253,8 @@
 /* Inner sections clip cleanly to rounded corners while keeping ::after shine unclipped */
 .rm-win-head {
   flex-shrink: 0;
-  padding: 16px 22px 20px;
-  border-radius: 17px 17px 0 0;
+  padding: 13px 18px 14px;
+  border-radius: 19px 19px 0 0;
   background: var(--rm-head-bg);
   color: var(--rm-head-fg);
   display: flex;
@@ -271,20 +280,29 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  border: 0.5px solid rgba(0, 0, 0, 0.12);
+  background: currentColor;
+  opacity: 0.28;
+  border: 0.5px solid rgba(0, 0, 0, 0.08);
   box-sizing: border-box;
+  transition: background-color 200ms ease, opacity 200ms ease;
 }
 
-.rm-dot-red {
+.rm-card:hover .rm-dot-red,
+.rm-card:focus-within .rm-dot-red {
   background: #ff5f57;
+  opacity: 1;
 }
 
-.rm-dot-yellow {
+.rm-card:hover .rm-dot-yellow,
+.rm-card:focus-within .rm-dot-yellow {
   background: #febc2e;
+  opacity: 1;
 }
 
-.rm-dot-green {
+.rm-card:hover .rm-dot-green,
+.rm-card:focus-within .rm-dot-green {
   background: #28c840;
+  opacity: 1;
 }
 
 .rm-win-cat {
@@ -351,7 +369,7 @@
 /* Middle frosted body */
 .rm-win-body {
   flex: 1;
-  padding: 20px 22px 24px;
+  padding: 14px 18px 16px;
   border-top: 1px solid var(--rm-divider);
   background: var(--rm-body-bg);
   box-sizing: border-box;
@@ -359,9 +377,9 @@
 
 .rm-long-desc {
   margin: 0;
-  font-size: 0.875rem;
+  font-size: 0.84rem;
   font-weight: 400;
-  line-height: 1.64;
+  line-height: 1.56;
   letter-spacing: -0.005em;
   color: var(--rm-body-text);
 }
@@ -369,9 +387,9 @@
 /* Bottom frosted footer */
 .rm-footer {
   flex-shrink: 0;
-  padding: 15px 22px;
+  padding: 11px 18px;
   border-top: 1px solid var(--rm-divider);
-  border-radius: 0 0 17px 17px;
+  border-radius: 0 0 19px 19px;
   background: var(--rm-foot-bg);
   display: flex;
   flex-direction: column;
@@ -578,19 +596,12 @@
 .rm-layout.is-inline .rm-track {
   flex: 1;
   min-width: 0;
-  margin-left: -14px;
-  display: flex;
-  flex-wrap: nowrap;
-  justify-content: flex-start;
-  align-items: stretch;
-  gap: 22px;
-  overflow-x: auto;
-  overflow-y: visible;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: 36px clamp(20px, 2.2vw, 36px);
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-  padding: 6px clamp(20px, 2.2vw, 36px) 6px 36px;
+  margin-left: 0;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 12px;
+  overflow: visible;
+  padding: 0;
   box-sizing: border-box;
 }
 
@@ -598,58 +609,97 @@
   display: none;
 }
 
-.rm-layout.is-inline .rm-card {
-  flex: 0 0 376px;
+.rm-layout.is-inline .rm-card,
+.bento-projects-grid .rm-card {
   min-width: 0;
-  scroll-snap-align: start;
+  width: auto;
+  height: 100%;
+  grid-column: span 4;
 }
 
-/* On wide desktop cards, icons (left) and Launch / View Code (right) share one crisp footer row */
-@media (min-width: 1280px) {
-  .rm-layout.is-inline .rm-card {
-    flex: 0 0 416px;
+/* Balanced 2 + 3 Bento grid: [mori. (7)] [Breathe (5)] / [Parchi (4)] [Notify (4)] [Restro App (4)] */
+.bento-projects-grid .rm-layout.is-inline .rm-card-mori- {
+  grid-column: span 7;
+  order: 1;
+}
+
+.bento-projects-grid .rm-layout.is-inline .rm-card-breathe {
+  grid-column: span 5;
+  order: 2;
+}
+
+.bento-projects-grid .rm-layout.is-inline .rm-card-parchi {
+  grid-column: span 4;
+  order: 3;
+}
+
+.bento-projects-grid .rm-layout.is-inline .rm-card-notify {
+  grid-column: span 4;
+  order: 4;
+}
+
+.bento-projects-grid .rm-layout.is-inline .rm-card-restro-app {
+  grid-column: span 4;
+  order: 5;
+}
+
+@media (max-width: 1023px) {
+  .bento-projects-grid .rm-layout.is-inline .rm-card {
+    grid-column: span 1;
   }
 
-  .rm-layout.is-inline .rm-footer {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-  }
-
-  .rm-layout.is-inline .rm-stack .shared-tech-capsule {
-    flex-wrap: nowrap;
-    gap: 8px;
-  }
-
-  .rm-layout.is-inline .rm-stack .shared-tech-icon {
-    width: 19px;
-    height: 19px;
-  }
-
-  .rm-layout.is-inline .rm-actions {
-    margin-left: auto;
-    gap: 8px;
-  }
-
-  .rm-layout.is-inline .rm-btn {
-    flex: 0 0 auto;
-    padding: 0 13px;
-  }
-
-  .rm-layout.is-inline .rm-btn-code {
-    padding-right: 11px;
+  .bento-projects-grid .rm-layout.is-inline .rm-card-mori- {
+    grid-column: span 2;
   }
 }
 
-/* Bottom-right circular prev/next buttons (Apple-style) */
+@media (max-width: 639px) {
+  .bento-projects-grid .rm-layout.is-inline .rm-card,
+  .bento-projects-grid .rm-layout.is-inline .rm-card-mori- {
+    grid-column: auto;
+  }
+}
+
+/* Keep icons + buttons comfortable on 4-column Bento cards */
+.rm-layout.is-inline .rm-footer {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.rm-layout.is-inline .rm-stack .shared-tech-capsule {
+  flex-wrap: nowrap;
+  gap: 7px;
+}
+
+.rm-layout.is-inline .rm-stack .shared-tech-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.rm-layout.is-inline .rm-actions {
+  margin-left: auto;
+  gap: 7px;
+}
+
+.rm-layout.is-inline .rm-btn {
+  flex: 0 0 auto;
+  padding: 0 12px;
+}
+
+.rm-layout.is-inline .rm-btn-code {
+  padding-right: 10px;
+}
+
+/* Bottom-right circular prev/next buttons (only rendered when row overflows) */
 .rm-nav {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 16px;
-  padding: 0 clamp(20px, 2.2vw, 36px);
-  margin-top: 22px;
+  gap: 12px;
+  margin-top: 18px;
   box-sizing: border-box;
 }
 

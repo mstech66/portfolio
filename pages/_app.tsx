@@ -11,7 +11,6 @@ import "../styles/globals.css";
 import "../styles/skills.css";
 import "../styles/projects.css";
 import "../styles/downloads.css";
-import "../styles/terminal.css";
 import "../styles/footer.css";
 
 config.autoAddCss = false;

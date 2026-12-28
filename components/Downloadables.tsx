@@ -8,11 +8,12 @@ import { useAssets, useWallpapers } from "./downloads/useDownloadsData";
 export default function Downloadables() {
   const [openFolder, setOpenFolder] = useState<FolderKey | null>(null);
   const wallpapers = useWallpapers();
+  const assets = useAssets();
   const [wallA, wallB] = wallpapers.items;
-  const [assetA, assetB] = useAssets().items;
+  const [assetA, assetB] = assets.items;
 
   return (
-    <section className="downloads-wrapper" aria-label="Downloads">
+    <section className="downloads-wrapper pf-downloads-section bento-downloads" aria-label="Downloads">
       <div className="downloads dl-folders" id="downloads">
         <FolderTile
           folder={FOLDER_BY_KEY.wallpapers}
@@ -53,8 +54,12 @@ export default function Downloadables() {
           onOpen={() => setOpenFolder("apps")}
           contents={
             <>
-              <img className="dl-peek-icon dl-peek-left" src="/assets/previews/app_stickermaker.png" alt="" />
-              <img className="dl-peek-icon dl-peek-right" src="/assets/previews/app_parchi.png?v=3" alt="" />
+              <span className="dl-peek-icon dl-peek-left">
+                <img src="/assets/previews/app_stickermaker.png" alt="" />
+              </span>
+              <span className="dl-peek-icon dl-peek-right">
+                <img src="/assets/previews/app_parchi.png?v=3" alt="" />
+              </span>
             </>
           }
         />

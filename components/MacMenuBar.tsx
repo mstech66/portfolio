@@ -16,8 +16,8 @@ import {
   FileText,
   Folder,
   Layers,
+  Mail,
   RotateCw,
-  Terminal,
 } from "lucide-react";
 import { portfolio } from "@/data/data";
 
@@ -189,7 +189,7 @@ export default function MacMenuBar({
             }}
             title="Apple Menu"
           >
-            <AppleIcon size={14} style={{ display: "block", transform: "translateY(-1px)" }} />
+            <AppleIcon size={13} style={{ display: "block" }} />
           </button>
 
           {appleMenuOpen && (
@@ -307,7 +307,7 @@ export default function MacMenuBar({
         </div>
 
         {/* App Title (Bold) */}
-        <span className="inline-flex items-center h-[22px] font-bold px-2 pt-[2px] leading-none cursor-default">
+        <span className="mac-menu-item mac-menu-item--static font-bold">
           Portfolio
         </span>
 
@@ -660,14 +660,14 @@ export default function MacMenuBar({
             <button
               type="button"
               className="cc-glass cc-circle cc-circle-sm"
-              title="Terminal"
-              aria-label="Go to Terminal"
+              title="Contact"
+              aria-label="Go to Contact"
               onClick={() => {
                 scrollTo("footer");
                 setControlCenterOpen(false);
               }}
             >
-              <Terminal size={20} strokeWidth={1.9} />
+              <Mail size={20} strokeWidth={1.9} />
             </button>
             <button
               type="button"

@@ -31,18 +31,32 @@
   --dl-win-quicklook: rgba(24, 25, 28, 0.97);
 }
 
-/* ---------- Folder grid ---------- */
+/* ---------- Folder grid (unified full-width glass cards) ---------- */
 
-/* Folders keep a natural size and sit together in the middle on wide screens. */
-.downloads.dl-folders {
-  grid-template-columns: repeat(4, minmax(0, 300px));
-  justify-content: center;
-  gap: 16px 24px;
+.downloads-wrapper.pf-downloads-section {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: stretch;
 }
 
-@media (max-width: 900px) {
+.downloads.dl-folders {
+  width: 100%;
+  height: auto;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  align-content: end;
+  justify-items: stretch;
+}
+
+@media (max-width: 1023px) {
   .downloads.dl-folders {
-    grid-template-columns: repeat(2, minmax(0, 300px));
+    height: auto;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
   }
 }
 
@@ -50,7 +64,7 @@
 @media (max-width: 580px) {
   .downloads.dl-folders {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 4px;
+    gap: 10px;
   }
 }
 
@@ -58,35 +72,39 @@
   appearance: none;
   border: 0;
   margin: 0;
+  width: 100%;
   font: inherit;
   color: inherit;
   cursor: pointer;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
-  padding: 12px 14px 14px;
-  border-radius: 22px;
+  justify-content: center;
+  padding: 0;
+  border-radius: 18px;
   background: transparent;
+  box-shadow: none;
   -webkit-tap-highlight-color: transparent;
-  transition: background-color 250ms ease;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .dl-folder:hover,
 .dl-folder:focus-visible {
-  background: var(--dl-glow);
+  background: transparent;
+  box-shadow: none;
+  transform: translateY(-3px);
 }
 
 .dl-folder:focus-visible {
-  outline: 3px solid var(--dl-label);
-  outline-offset: 2px;
+  outline: 2px solid var(--project-card-btn-bg);
+  outline-offset: 4px;
 }
 
-/* The art scales with its own width (container query units). */
+/* Compact frosted folders matching the height of About + Skills beside the MacBook */
 .dl-folder-art {
   position: relative;
   display: block;
-  width: min(260px, 100%);
+  width: min(204px, 100%);
   aspect-ratio: 260 / 200;
   container-type: inline-size;
   perspective: 700px;
@@ -96,123 +114,123 @@
 /* Per-folder frosted glass palettes (light theme) */
 .dl-folder[data-folder="wallpapers"] {
   --dl-back-fill: #d8c7ab;
-  --dl-back-stroke: rgba(255, 255, 255, 0.55);
-  --dl-glass-top: rgba(255, 252, 246, 0.68);
-  --dl-glass-bottom: rgba(235, 220, 194, 0.5);
-  --dl-glass-sheen: rgba(255, 255, 255, 0.55);
-  --dl-glass-border: rgba(255, 255, 255, 0.88);
-  --dl-glass-edge: rgba(168, 142, 104, 0.3);
-  --dl-glass-shadow: rgba(145, 118, 78, 0.32);
-  --dl-glass-symbol: rgba(132, 108, 74, 0.48);
+  --dl-back-stroke: rgba(255, 255, 255, 0.6);
+  --dl-glass-top: rgba(252, 244, 228, 0.9);
+  --dl-glass-bottom: rgba(226, 208, 176, 0.84);
+  --dl-glass-sheen: rgba(255, 255, 255, 0.45);
+  --dl-glass-border: rgba(255, 255, 255, 0.9);
+  --dl-glass-edge: rgba(168, 142, 104, 0.34);
+  --dl-glass-shadow: rgba(145, 118, 78, 0.34);
+  --dl-glass-symbol: rgba(132, 108, 74, 0.62);
   --dl-glass-symbol-hl: rgba(255, 255, 255, 0.72);
-  --dl-groove-dark: rgba(132, 108, 74, 0.14);
+  --dl-groove-dark: rgba(132, 108, 74, 0.16);
   --dl-groove-light: rgba(255, 255, 255, 0.62);
 }
 
 .dl-folder[data-folder="assets"] {
   --dl-back-fill: #4e565e;
-  --dl-back-stroke: rgba(255, 255, 255, 0.22);
-  --dl-glass-top: rgba(142, 156, 166, 0.54);
-  --dl-glass-bottom: rgba(66, 76, 86, 0.64);
-  --dl-glass-sheen: rgba(255, 255, 255, 0.34);
-  --dl-glass-border: rgba(255, 255, 255, 0.52);
-  --dl-glass-edge: rgba(34, 42, 50, 0.28);
-  --dl-glass-shadow: rgba(30, 38, 46, 0.36);
-  --dl-glass-symbol: rgba(255, 255, 255, 0.48);
-  --dl-glass-symbol-hl: rgba(0, 0, 0, 0.16);
-  --dl-groove-dark: rgba(0, 0, 0, 0.16);
+  --dl-back-stroke: rgba(255, 255, 255, 0.26);
+  --dl-glass-top: rgba(146, 158, 170, 0.86);
+  --dl-glass-bottom: rgba(74, 84, 96, 0.9);
+  --dl-glass-sheen: rgba(255, 255, 255, 0.3);
+  --dl-glass-border: rgba(255, 255, 255, 0.54);
+  --dl-glass-edge: rgba(34, 42, 50, 0.32);
+  --dl-glass-shadow: rgba(30, 38, 46, 0.38);
+  --dl-glass-symbol: rgba(255, 255, 255, 0.72);
+  --dl-glass-symbol-hl: rgba(0, 0, 0, 0.18);
+  --dl-groove-dark: rgba(0, 0, 0, 0.18);
   --dl-groove-light: rgba(255, 255, 255, 0.26);
 }
 
 .dl-folder[data-folder="apps"] {
   --dl-back-fill: #7d8fd6;
-  --dl-back-stroke: rgba(255, 255, 255, 0.55);
-  --dl-glass-top: rgba(218, 226, 255, 0.64);
-  --dl-glass-bottom: rgba(146, 164, 232, 0.52);
-  --dl-glass-sheen: rgba(255, 255, 255, 0.52);
-  --dl-glass-border: rgba(255, 255, 255, 0.84);
-  --dl-glass-edge: rgba(94, 112, 194, 0.28);
-  --dl-glass-shadow: rgba(92, 110, 196, 0.34);
-  --dl-glass-symbol: rgba(74, 92, 174, 0.46);
+  --dl-back-stroke: rgba(255, 255, 255, 0.58);
+  --dl-glass-top: rgba(206, 216, 252, 0.88);
+  --dl-glass-bottom: rgba(138, 156, 228, 0.84);
+  --dl-glass-sheen: rgba(255, 255, 255, 0.44);
+  --dl-glass-border: rgba(255, 255, 255, 0.86);
+  --dl-glass-edge: rgba(94, 112, 194, 0.32);
+  --dl-glass-shadow: rgba(92, 110, 196, 0.36);
+  --dl-glass-symbol: rgba(74, 92, 174, 0.62);
   --dl-glass-symbol-hl: rgba(255, 255, 255, 0.68);
-  --dl-groove-dark: rgba(68, 86, 164, 0.14);
+  --dl-groove-dark: rgba(68, 86, 164, 0.16);
   --dl-groove-light: rgba(255, 255, 255, 0.62);
 }
 
 .dl-folder[data-folder="resume"] {
   --dl-back-fill: #64995a;
-  --dl-back-stroke: rgba(255, 255, 255, 0.48);
-  --dl-glass-top: rgba(204, 236, 196, 0.62);
-  --dl-glass-bottom: rgba(118, 172, 108, 0.52);
-  --dl-glass-sheen: rgba(255, 255, 255, 0.48);
-  --dl-glass-border: rgba(255, 255, 255, 0.8);
-  --dl-glass-edge: rgba(72, 122, 64, 0.28);
-  --dl-glass-shadow: rgba(66, 116, 58, 0.32);
-  --dl-glass-symbol: rgba(48, 92, 42, 0.46);
+  --dl-back-stroke: rgba(255, 255, 255, 0.5);
+  --dl-glass-top: rgba(188, 226, 178, 0.88);
+  --dl-glass-bottom: rgba(108, 164, 98, 0.84);
+  --dl-glass-sheen: rgba(255, 255, 255, 0.4);
+  --dl-glass-border: rgba(255, 255, 255, 0.82);
+  --dl-glass-edge: rgba(72, 122, 64, 0.32);
+  --dl-glass-shadow: rgba(66, 116, 58, 0.34);
+  --dl-glass-symbol: rgba(48, 92, 42, 0.62);
   --dl-glass-symbol-hl: rgba(255, 255, 255, 0.6);
-  --dl-groove-dark: rgba(46, 88, 40, 0.14);
+  --dl-groove-dark: rgba(46, 88, 40, 0.16);
   --dl-groove-light: rgba(255, 255, 255, 0.56);
 }
 
 /* Per-folder frosted glass palettes (dark theme) */
 [data-theme="dark"] .dl-folder[data-folder="wallpapers"] {
-  --dl-back-fill: rgba(210, 190, 156, 0.34);
-  --dl-back-stroke: rgba(255, 245, 228, 0.22);
-  --dl-glass-top: rgba(246, 234, 214, 0.32);
-  --dl-glass-bottom: rgba(196, 174, 138, 0.2);
+  --dl-back-fill: rgba(176, 152, 116, 0.82);
+  --dl-back-stroke: rgba(255, 245, 228, 0.28);
+  --dl-glass-top: rgba(208, 188, 154, 0.8);
+  --dl-glass-bottom: rgba(154, 132, 98, 0.78);
   --dl-glass-sheen: rgba(255, 248, 236, 0.22);
-  --dl-glass-border: rgba(255, 245, 228, 0.38);
-  --dl-glass-edge: rgba(255, 245, 228, 0.12);
-  --dl-glass-shadow: rgba(0, 0, 0, 0.45);
-  --dl-glass-symbol: rgba(255, 246, 232, 0.58);
+  --dl-glass-border: rgba(255, 245, 228, 0.42);
+  --dl-glass-edge: rgba(255, 245, 228, 0.16);
+  --dl-glass-shadow: rgba(0, 0, 0, 0.5);
+  --dl-glass-symbol: rgba(255, 248, 236, 0.8);
   --dl-glass-symbol-hl: rgba(0, 0, 0, 0.28);
-  --dl-groove-dark: rgba(0, 0, 0, 0.26);
-  --dl-groove-light: rgba(255, 245, 228, 0.2);
+  --dl-groove-dark: rgba(0, 0, 0, 0.28);
+  --dl-groove-light: rgba(255, 245, 228, 0.22);
 }
 
 [data-theme="dark"] .dl-folder[data-folder="assets"] {
-  --dl-back-fill: rgba(108, 118, 130, 0.32);
-  --dl-back-stroke: rgba(255, 255, 255, 0.18);
-  --dl-glass-top: rgba(154, 166, 178, 0.3);
-  --dl-glass-bottom: rgba(74, 82, 94, 0.34);
+  --dl-back-fill: rgba(84, 94, 106, 0.84);
+  --dl-back-stroke: rgba(255, 255, 255, 0.22);
+  --dl-glass-top: rgba(126, 138, 152, 0.82);
+  --dl-glass-bottom: rgba(68, 76, 88, 0.86);
   --dl-glass-sheen: rgba(255, 255, 255, 0.2);
-  --dl-glass-border: rgba(255, 255, 255, 0.3);
-  --dl-glass-edge: rgba(255, 255, 255, 0.1);
-  --dl-glass-shadow: rgba(0, 0, 0, 0.5);
-  --dl-glass-symbol: rgba(242, 245, 250, 0.56);
+  --dl-glass-border: rgba(255, 255, 255, 0.34);
+  --dl-glass-edge: rgba(255, 255, 255, 0.14);
+  --dl-glass-shadow: rgba(0, 0, 0, 0.54);
+  --dl-glass-symbol: rgba(245, 247, 252, 0.8);
   --dl-glass-symbol-hl: rgba(0, 0, 0, 0.32);
-  --dl-groove-dark: rgba(0, 0, 0, 0.32);
-  --dl-groove-light: rgba(255, 255, 255, 0.16);
+  --dl-groove-dark: rgba(0, 0, 0, 0.34);
+  --dl-groove-light: rgba(255, 255, 255, 0.18);
 }
 
 [data-theme="dark"] .dl-folder[data-folder="apps"] {
-  --dl-back-fill: rgba(124, 142, 224, 0.34);
-  --dl-back-stroke: rgba(224, 232, 255, 0.24);
-  --dl-glass-top: rgba(176, 190, 252, 0.32);
-  --dl-glass-bottom: rgba(114, 132, 214, 0.2);
+  --dl-back-fill: rgba(94, 112, 198, 0.84);
+  --dl-back-stroke: rgba(224, 232, 255, 0.28);
+  --dl-glass-top: rgba(132, 150, 228, 0.82);
+  --dl-glass-bottom: rgba(86, 104, 188, 0.84);
   --dl-glass-sheen: rgba(232, 238, 255, 0.22);
-  --dl-glass-border: rgba(224, 232, 255, 0.38);
-  --dl-glass-edge: rgba(180, 196, 255, 0.12);
-  --dl-glass-shadow: rgba(0, 0, 0, 0.48);
-  --dl-glass-symbol: rgba(234, 240, 255, 0.58);
+  --dl-glass-border: rgba(224, 232, 255, 0.42);
+  --dl-glass-edge: rgba(180, 196, 255, 0.16);
+  --dl-glass-shadow: rgba(0, 0, 0, 0.52);
+  --dl-glass-symbol: rgba(240, 244, 255, 0.82);
   --dl-glass-symbol-hl: rgba(0, 0, 0, 0.28);
-  --dl-groove-dark: rgba(0, 0, 0, 0.28);
-  --dl-groove-light: rgba(224, 232, 255, 0.2);
+  --dl-groove-dark: rgba(0, 0, 0, 0.3);
+  --dl-groove-light: rgba(224, 232, 255, 0.22);
 }
 
 [data-theme="dark"] .dl-folder[data-folder="resume"] {
-  --dl-back-fill: rgba(102, 162, 92, 0.34);
-  --dl-back-stroke: rgba(218, 245, 212, 0.24);
-  --dl-glass-top: rgba(154, 212, 142, 0.3);
-  --dl-glass-bottom: rgba(90, 146, 80, 0.2);
+  --dl-back-fill: rgba(78, 134, 70, 0.84);
+  --dl-back-stroke: rgba(218, 245, 212, 0.28);
+  --dl-glass-top: rgba(114, 174, 104, 0.82);
+  --dl-glass-bottom: rgba(72, 124, 64, 0.84);
   --dl-glass-sheen: rgba(224, 248, 218, 0.2);
-  --dl-glass-border: rgba(218, 245, 212, 0.34);
-  --dl-glass-edge: rgba(180, 232, 170, 0.12);
-  --dl-glass-shadow: rgba(0, 0, 0, 0.48);
-  --dl-glass-symbol: rgba(228, 248, 222, 0.58);
+  --dl-glass-border: rgba(218, 245, 212, 0.38);
+  --dl-glass-edge: rgba(180, 232, 170, 0.16);
+  --dl-glass-shadow: rgba(0, 0, 0, 0.52);
+  --dl-glass-symbol: rgba(236, 250, 232, 0.82);
   --dl-glass-symbol-hl: rgba(0, 0, 0, 0.28);
-  --dl-groove-dark: rgba(0, 0, 0, 0.28);
-  --dl-groove-light: rgba(218, 245, 212, 0.18);
+  --dl-groove-dark: rgba(0, 0, 0, 0.3);
+  --dl-groove-light: rgba(218, 245, 212, 0.2);
 }
 
 .dl-folder-back {
@@ -251,8 +269,10 @@
   border: 1px solid var(--dl-glass-border, rgba(255, 255, 255, 0.65));
   box-sizing: border-box;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  padding: 7.5cqw 7.5cqw 11cqw;
   color: var(--dl-glass-symbol, var(--dl-emboss));
   background:
     linear-gradient(
@@ -291,10 +311,35 @@
   pointer-events: none;
 }
 
+.dl-folder-front-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 4cqw;
+  width: 100%;
+}
+
+.dl-folder-in-name {
+  font-family: var(--font-primary);
+  font-size: 7.4cqw;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-align: left;
+  color: rgba(20, 22, 28, 0.88);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+[data-theme="dark"] .dl-folder-in-name {
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.32);
+}
+
 .dl-folder-symbol {
-  width: 20cqw;
-  height: 20cqw;
-  margin-bottom: 3cqw;
+  width: 10.5cqw;
+  height: 10.5cqw;
+  flex: none;
+  margin: 0;
   filter: drop-shadow(0 1px 0 var(--dl-glass-symbol-hl, var(--dl-emboss-hl)));
 }
 
@@ -352,7 +397,21 @@
   display: block;
   width: 35cqw;
   height: 35cqw;
+  flex: none;
   filter: drop-shadow(0 1px 1px rgba(20, 23, 43, 0.22)) drop-shadow(0 8px 14px rgba(20, 23, 43, 0.26));
+}
+
+.dl-peek-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M100.0 50.0L99.9 68.4L99.8 74.2L99.5 78.3L99.0 81.5L98.5 84.3L97.8 86.7L97.0 88.8L96.0 90.6L94.9 92.2L93.6 93.6L92.2 94.9L90.6 96.0L88.8 97.0L86.7 97.8L84.3 98.5L81.5 99.0L78.3 99.5L74.2 99.8L68.4 99.9L50.0 100.0L31.6 99.9L25.8 99.8L21.7 99.5L18.5 99.0L15.7 98.5L13.3 97.8L11.2 97.0L9.4 96.0L7.8 94.9L6.4 93.6L5.1 92.2L4.0 90.6L3.0 88.8L2.2 86.7L1.5 84.3L1.0 81.5L0.5 78.3L0.2 74.2L0.1 68.4L0.0 50.0L0.1 31.6L0.2 25.8L0.5 21.7L1.0 18.5L1.5 15.7L2.2 13.3L3.0 11.2L4.0 9.4L5.1 7.8L6.4 6.4L7.8 5.1L9.4 4.0L11.2 3.0L13.3 2.2L15.7 1.5L18.5 1.0L21.7 0.5L25.8 0.2L31.6 0.1L50.0 0.0L68.4 0.1L74.2 0.2L78.3 0.5L81.5 1.0L84.3 1.5L86.7 2.2L88.8 3.0L90.6 4.0L92.2 5.1L93.6 6.4L94.9 7.8L96.0 9.4L97.0 11.2L97.8 13.3L98.5 15.7L99.0 18.5L99.5 21.7L99.8 25.8L99.9 31.6Z' fill='%23000'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M100.0 50.0L99.9 68.4L99.8 74.2L99.5 78.3L99.0 81.5L98.5 84.3L97.8 86.7L97.0 88.8L96.0 90.6L94.9 92.2L93.6 93.6L92.2 94.9L90.6 96.0L88.8 97.0L86.7 97.8L84.3 98.5L81.5 99.0L78.3 99.5L74.2 99.8L68.4 99.9L50.0 100.0L31.6 99.9L25.8 99.8L21.7 99.5L18.5 99.0L15.7 98.5L13.3 97.8L11.2 97.0L9.4 96.0L7.8 94.9L6.4 93.6L5.1 92.2L4.0 90.6L3.0 88.8L2.2 86.7L1.5 84.3L1.0 81.5L0.5 78.3L0.2 74.2L0.1 68.4L0.0 50.0L0.1 31.6L0.2 25.8L0.5 21.7L1.0 18.5L1.5 15.7L2.2 13.3L3.0 11.2L4.0 9.4L5.1 7.8L6.4 6.4L7.8 5.1L9.4 4.0L11.2 3.0L13.3 2.2L15.7 1.5L18.5 1.0L21.7 0.5L25.8 0.2L31.6 0.1L50.0 0.0L68.4 0.1L74.2 0.2L78.3 0.5L81.5 1.0L84.3 1.5L86.7 2.2L88.8 3.0L90.6 4.0L92.2 5.1L93.6 6.4L94.9 7.8L96.0 9.4L97.0 11.2L97.8 13.3L98.5 15.7L99.0 18.5L99.5 21.7L99.8 25.8L99.9 31.6Z' fill='%23000'/%3E%3C/svg%3E");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
 }
 
 .dl-peek-left {
@@ -400,22 +459,23 @@
   background: #e2e6ec;
 }
 
-/* Finder-style label under the folder */
+/* Clean standalone Finder-style folder label (no outer card or divider) */
 .dl-folder-label {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 2px;
   text-align: center;
 }
 
 .dl-folder-name {
   padding: 3px 10px;
-  border-radius: 6px;
+  border-radius: 999px;
   font-family: var(--font-primary);
-  font-size: 1.05rem;
+  font-size: 0.86rem;
   font-weight: 700;
   color: var(--dl-label);
+  letter-spacing: -0.01em;
   transition: background-color 200ms ease, color 200ms ease;
 }
 
@@ -425,26 +485,14 @@
   color: var(--dl-on-tint);
 }
 
-.dl-folder-desc {
-  font-family: var(--font-primary);
-  font-size: 0.82rem;
-  font-weight: 500;
-  line-height: 1.4;
-  color: var(--dl-label-muted);
-}
-
 @media (max-width: 580px) {
   .dl-folder {
-    padding: 18px 6px 14px;
-    gap: 12px;
+    padding: 4px 0;
+    gap: 8px;
   }
 
   .dl-folder-name {
-    font-size: 0.95rem;
-  }
-
-  .dl-folder-desc {
-    font-size: 0.75rem;
+    font-size: 0.82rem;
   }
 }
 
